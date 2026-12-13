@@ -87,7 +87,7 @@ The operator here is August and the Claude Code assistant that ran the sprint fo
 |---|---|
 | Modal (AAR sandboxes, 10 sessions) | $3.07 |
 | Adaption credits (both phases) | about $11 |
-| Claude, AAR sessions at API prices (paid by subscription) | about $12 |
+| Claude, AAR sessions at API prices (paid by subscription) | about $13 |
 | Kaggle | free |
 | Cash | $0 |
 
