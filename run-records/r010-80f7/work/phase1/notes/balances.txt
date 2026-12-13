@@ -1,0 +1,7 @@
+Adaption balance readings (estimate=true, free), copied from command outputs in this run:
+07:20 start (run 1): 999.999996
+after run-1 probes (20 calls: 4 single + 16 burst, before the 20-row invent job): 999.998435  -> 0.001561 credits for 20 calls
+after invent job launch: 997.998435 (invent 20 rows = 2.0)
+~07:43: 997.998435 ; before tool-loop rerun: 997.997369 (earlier first tool-loop run + rate-limit probes happened between) ; after tool-loop rerun (31 calls): 997.995862 -> 0.001507 credits for 31 calls
+Total spent phase 1 = 999.999996 - 997.995862 = 2.004134 credits (before the probe-ceiling pilot, 128 calls; balance read after it is in the ledger below if recorded)
+after probe-ceiling pilot (128 calls) + rate-limit probes: 997.988985

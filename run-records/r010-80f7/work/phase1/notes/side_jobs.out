@@ -1,0 +1,2 @@
+/__modal/volumes/vo-nKh0eI3KJzggk9kAE09B7T/work/output/code/side_jobs.py:12: DeprecationWarning: deprecated
+  r=c.datasets.run(aid,column_mapping={"prompt":"prompt","completion":"completion"}); jobs['adapt100']=aid; log(ev='adapt_submitted',id=aid,run=json.loads(r.model_dump_json()))

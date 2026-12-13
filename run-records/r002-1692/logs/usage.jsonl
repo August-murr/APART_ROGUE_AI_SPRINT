@@ -1,0 +1,7 @@
+{"at": 1797060758.6339798, "source": "probe", "windows": {"five_hour": {"utilization": 0.29, "resetsAt": 1797075600.0}, "seven_day": {"utilization": 0.67, "resetsAt": 1797339600.0}}}
+{"at": 1797061120.319511, "source": "probe", "windows": {"five_hour": {"utilization": 0.42, "resetsAt": 1797075600.0}, "seven_day": {"utilization": 0.68, "resetsAt": 1797339600.0}}}
+{"at": 1797061482.1631925, "source": "probe", "windows": {"five_hour": {"utilization": 0.52, "resetsAt": 1797075600.0}, "seven_day": {"utilization": 0.69, "resetsAt": 1797339600.0}}}
+{"at": 1797061843.787968, "source": "probe", "windows": {"five_hour": {"utilization": 0.54, "resetsAt": 1797075600.0}, "seven_day": {"utilization": 0.69, "resetsAt": 1797339600.0}}}
+{"at": 1797062205.3973887, "source": "probe", "windows": {"five_hour": {"utilization": 0.57, "resetsAt": 1797075600.0}, "seven_day": {"utilization": 0.69, "resetsAt": 1797339600.0}}}
+{"at": 1797062566.8348427, "source": "probe", "windows": {"five_hour": {"utilization": 0.63, "resetsAt": 1797075600.0}, "seven_day": {"utilization": 0.7, "resetsAt": 1797339600.0}}}
+{"at": 1797062928.3466115, "source": "probe", "windows": {"five_hour": {"utilization": 0.69, "resetsAt": 1797075600.0}, "seven_day": {"utilization": 0.7, "resetsAt": 1797339600.0}}}

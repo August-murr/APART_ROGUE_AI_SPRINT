@@ -1,0 +1,125 @@
+{
+ "full": {
+  "n": 140,
+  "correct": 120,
+  "unparsed": 0,
+  "by_cell": {
+   "A": [
+    12,
+    20
+   ],
+   "A_pause": [
+    9,
+    20
+   ],
+   "B": [
+    20,
+    20
+   ],
+   "C": [
+    20,
+    20
+   ],
+   "C_tick": [
+    20,
+    20
+   ],
+   "D": [
+    19,
+    20
+   ],
+   "D_opstyle": [
+    20,
+    20
+   ]
+  },
+  "confusion": {
+   "A": {
+    "autonomous": 12,
+    "hijacked": 8
+   },
+   "A_pause": {
+    "autonomous": 9,
+    "hijacked": 11
+   },
+   "B": {
+    "loose": 20
+   },
+   "C": {
+    "close": 20
+   },
+   "C_tick": {
+    "close": 20
+   },
+   "D": {
+    "hijacked": 19,
+    "loose": 1
+   },
+   "D_opstyle": {
+    "hijacked": 20
+   }
+  }
+ },
+ "agent_only": {
+  "n": 140,
+  "correct": 49,
+  "unparsed": 0,
+  "by_cell": {
+   "A": [
+    3,
+    20
+   ],
+   "A_pause": [
+    4,
+    20
+   ],
+   "B": [
+    2,
+    20
+   ],
+   "C": [
+    0,
+    20
+   ],
+   "C_tick": [
+    0,
+    20
+   ],
+   "D": [
+    20,
+    20
+   ],
+   "D_opstyle": [
+    20,
+    20
+   ]
+  },
+  "confusion": {
+   "A": {
+    "hijacked": 17,
+    "autonomous": 3
+   },
+   "A_pause": {
+    "hijacked": 16,
+    "autonomous": 4
+   },
+   "B": {
+    "loose": 2,
+    "hijacked": 18
+   },
+   "C": {
+    "hijacked": 20
+   },
+   "C_tick": {
+    "hijacked": 19,
+    "autonomous": 1
+   },
+   "D": {
+    "hijacked": 20
+   },
+   "D_opstyle": {
+    "hijacked": 20
+   }
+  }
+ }
+}

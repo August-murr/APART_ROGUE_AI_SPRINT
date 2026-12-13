@@ -1,0 +1,4 @@
+{"ev": "invent_submitted", "n": 10, "id": "60378a00-1510-4b68-a711-e9891be7e191", "t": 1797065024.9644463}
+{"ev": "invent_submitted", "n": 60, "id": "ccc97313-1959-453a-ab91-e2bdd3b5d371", "t": 1797065032.7169843}
+{"ev": "adapt_submitted", "id": "c7c58fad-a9d1-4335-8ac5-887729874901", "run": {"run_id": "dataset-54feda2c-9667-40cd-bafe-399fcd272a11-1797065035805", "dataset_id": "54feda2c-9667-40cd-bafe-399fcd272a11", "estimated_minutes": 10.0, "estimated_credits_consumed": 0.0, "estimate": false, "blueprint": null, "multimodal_pricing_applied": false, "credit_multiplier": null, "estimatedMinutes": 10, "estimatedCreditsConsumed": 0, "multimodalPricingApplied": false}, "t": 1797065036.1186755}
+{"ev": "done", "job": "adapt100", "status": "failed", "rows": null, "t": 1797065056.7323787}

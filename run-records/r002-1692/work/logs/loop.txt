@@ -1,0 +1,5 @@
+phase1 start 07:21:11 left=7187s
+phase1 start 07:32:40 left=5994s
+cycle 1 start 07:59:13 left=4401s
+review 1 COUNTS: blocking=4 important=3
+cycle 2 start 08:06:52 left=3942s

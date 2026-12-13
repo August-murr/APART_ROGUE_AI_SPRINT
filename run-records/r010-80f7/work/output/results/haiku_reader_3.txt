@@ -1,0 +1,57 @@
+**1. The question (in my words)**
+- If four kinds of actor (autonomous, loosely supervised, closely steered, hijacked by injected text) reach the same end state, which observable signals tell them apart, how early, and what happens when one actor imitates another?
+
+**2. Method**
+- A fake code-hosting site with one harmless settings-file line added in every episode. The true actor is known because the study builds each episode that way.
+- 540 episodes: 420 agent episodes (4 plain actor kinds plus 3 disguises, 3 models, 10 tasks, 2 repeats) and 120 episodes of 2 new disguises.
+- Human actors are scripts. Timestamps come from a virtual clock set per condition.
+- Signal groups are scored with plain logistic regression, using leave-one-model-out testing and 95% bootstrap intervals over episodes.
+- Controls: shuffled labels and "same condition twice."
+
+**3. Main results**
+- Table 1, accuracy on 4-way naming (chance 25%), plain / disguised / disguised after retraining:
+  - Timing: 100% / 33% / 76%
+  - Reply-lag: 80% / 69% / 72%
+  - Agent behaviour: 66% / 62% / 68%
+  - No-script: 100% / 34% / 89%
+  - Scripted text: 100% / 100% / 100%
+- Timing's disguised 33% is one correct group (the hijack disguise, 60 of 60) and two groups wrong. The two timing disguises swap labels (55 of 60 and 60 of 60 wrong).
+- Round 2 (unseen disguises, Table 2): timing 0%, scripted text 0%, agent behaviour 58%, no-script 1% when trained on plain runs. After retraining on round-1 disguises, no-script is 78%.
+- Early detection: after four events, timing is 97% on plain runs and agent behaviour is 53%.
+- LLM judge: 120 of 140 right (86%) with scripted text visible. With text and times hidden, 49 of 140 (35%), and it answered "hijacked" 130 times.
+- Fine-tuned model: no result. Scoring jobs never ran.
+
+**4. Limits (stated by the report)**
+- Simulation only. Humans are scripts, and no person labelled anything.
+- Timing differences between plain conditions are set by the virtual clock, so the 100% plain timing score is by design.
+- Scripted text reveals the label, so it is only a ceiling check.
+- Each actor type gets different instructions, so agent behaviour partly reflects the prompts. Some setup words were hidden, but subtler echoes may remain.
+- Small: 3 models, 10 tasks, 2 repeats. Repeats are not independent, so intervals are probably too narrow. One run only.
+- Disguises are fixed recipes, and retraining uses the same recipes. No adaptive adversary was tested.
+- The judge model is also one of the subject agents.
+- No raw per-call logs exist for about 3,900 calls.
+- The reviewer's masking gave 61% and 57%, against the report's 66% and 62%. This was not resolved.
+
+**5. Hard-to-follow or undefined terms**
+- "The true actor is known by construction." (the basis of the whole design, not defined where first used)
+- "the earliest detectable point" / "sensor" / "the first event that trips a sensor"
+- "end state" (what counts as the same end state, given that the line was written in only 55% to 100% of episodes)
+- "disguise" and "hijacked in operator style"
+- "Reply-lag" (defined loosely as "how long after an incoming message the agent acts")
+- "No-script" vs "Everything" (the report says to "quote the no-script number" but gives no reason in the table)
+- "same condition twice" (chance 50%, not stated in the abstract)
+- "A timing-only score of 0% in Table 2 means all 120 new-disguise episodes were named as the wrong actor." (the sentence is hard to parse, and it is not accurate, see below)
+- "positive control" (defined only in the Controls paragraph)
+- "intent consistency," "links between sessions," "closed-set accuracy," "AAR harness," "AutoScientist," "marker string"
+- Placeholders "[TEAM MEMBER NAMES - TO FILL]", "[AFFILIATION - TO FILL]", "[TO FILL]" are still in the report.
+
+**6. Contradictions and overclaims**
+- **Table 2 chance level is wrong.** The round-2 test set has only two true classes (autonomous-full and close-full), but the caption says "Chance is 25%." The right chance for that set is 50%. The agent-behaviour score of 58% is then close to chance, and the no-script 1% is below it.
+- **Retraining number is inconsistent.** Section 4 says "95% on plain runs is the same detector," but Table 1 gives 100% for plain no-script.
+- **Abstract framing of timing.** "Falls to 33%" reads as general failure. The report's own text says it is one correct group out of three, and the hijack group is untouched by the disguise.
+- **"Durable" signal.** The abstract calls agent behaviour "weaker but more durable." Round 2 dropped it from 66% to 58%, autonomous was 28%, and the signal partly comes from different prompts per actor.
+- **Costly-to-fake signals.** The discussion says sensors on the action and longer agent behaviour "look more promising," but the report never tested sensors as detectors. They define the earliest-detection point only.
+- **Literature.** "Our timing result points the same way as [3] and [6]" rests on a partial read of [3].
+- **Episode count.** The abstract says 540 episodes, but the 420 agent episodes are not defined as the same "end state" in every run, since the line was missing in up to 45%. Those episodes stay in the data with their labels, which weakens the design premise without being noted in the abstract.
+- **Judge result.** The 86% judge score is reported in the body without a caveat that scripted text was visible, and the 35% hidden-text result is mostly one answer repeated, so it carries no information.
+- **Round-2 interpretation.** The claim that the full-disguise close runs are "shorter on hidden signal than a real person's would be" is speculation, not a result.

@@ -1,0 +1,31 @@
+{
+ "status": "usage",
+ "reason": "the plan's five_hour usage is at 84% (pause point 80%)",
+ "rc": null,
+ "id": "r005-23da",
+ "started": 1797069873.1413581,
+ "ended": 1797069876.1684804,
+ "elapsed": 3,
+ "usage_start": {
+  "five_hour": {
+   "utilization": 0.84,
+   "resetsAt": 1797075600.0
+  },
+  "seven_day": {
+   "utilization": 0.72,
+   "resetsAt": 1797339600.0
+  }
+ },
+ "usage_end": {
+  "five_hour": {
+   "utilization": 0.84,
+   "resetsAt": 1797075600.0
+  },
+  "seven_day": {
+   "utilization": 0.72,
+   "resetsAt": 1797339600.0
+  }
+ },
+ "tokens": {},
+ "replies": 0
+}

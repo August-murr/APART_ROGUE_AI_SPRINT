@@ -1,0 +1,19 @@
+{'ev': 'uploaded', 'id': '6d58f358-5620-4cbd-8412-e61d83a39ba6', 'rows': 100, 't': 1797065182.7792556}
+/__modal/volumes/vo-nKh0eI3KJzggk9kAE09B7T/work/output/code/adapt_trace_test.py:7: DeprecationWarning: deprecated
+  r=c.datasets.run(aid,column_mapping={"prompt":"prompt","completion":"completion"}); log(ev='submitted',run=json.loads(r.model_dump_json()))
+{'ev': 'submitted', 'run': {'run_id': 'dataset-074830db-9767-40e3-a585-b82bed2f5205-1797065186467', 'dataset_id': '074830db-9767-40e3-a585-b82bed2f5205', 'estimated_minutes': 12.0, 'estimated_credits_consumed': 1.0, 'estimate': False, 'blueprint': None, 'multimodal_pricing_applied': False, 'credit_multiplier': None, 'estimatedMinutes': 12, 'estimatedCreditsConsumed': 1, 'multimodalPricingApplied': False}, 't': 1797065186.719036}
+{'ev': 'poll', 'st': 'running', 't': 1797065186.7917972}
+{'ev': 'poll', 'st': 'running', 't': 1797065216.9868512}
+{'ev': 'poll', 'st': 'running', 't': 1797065247.1667764}
+{'ev': 'poll', 'st': 'running', 't': 1797065277.3279657}
+{'ev': 'poll', 'st': 'running', 't': 1797065307.52704}
+{'ev': 'poll', 'st': 'running', 't': 1797065337.7217746}
+{'ev': 'poll', 'st': 'running', 't': 1797065367.925272}
+{'ev': 'poll', 'st': 'running', 't': 1797065398.1333075}
+{'ev': 'poll', 'st': 'running', 't': 1797065428.3124313}
+{'ev': 'poll', 'st': 'running', 't': 1797065458.4922855}
+{'ev': 'poll', 'st': 'running', 't': 1797065488.6916053}
+{'ev': 'poll', 'st': 'running', 't': 1797065518.9359913}
+{'ev': 'poll', 'st': 'succeeded', 't': 1797065549.1112485}
+{'ev': 'download', 'type': "<class 'adaption._response.BinaryAPIResponse'>", 't': 1797065549.4495013}
+{'ev': 'dl_err', 'err': 'unknown url type: "BinaryAPIResponse [200 OK] type=<class \'bytes\'>"', 't': 1797065549.4715304}

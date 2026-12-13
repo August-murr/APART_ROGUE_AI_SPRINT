@@ -1,0 +1,187 @@
+# Five proposals for "Rogue AI: Early Warning & Attribution" (phase 1 of 2)
+
+Prepared by the AAR on 2026-12-12 (07:20-09:10 UTC). Nothing here has been executed except the resource tests and one 500-row pilot. Supporting files: `CONSTRAINTS.md` (rules, audit list for phase 2), `RESOURCE_TESTS.md`, `HISTORY_LESSONS.md`, `NOVELTY.md`, `CLAIMS.md`, sources in `notes/sources.md`. Hackathon closes Mon 2026-12-14 11:59 UTC.
+
+## 1. One-page summary
+
+| # | Title | Track | Idea in one line | Main resource use | Main risk | Est. scores (Impact / Exec / Pres) | Feasibility |
+|---|---|---|---|---|---|---|---|
+| 1 | **Autonomy ladder**: same task, four actor conditions plus evasive variants | T2 + T3 | Sealed local replica of a GitHub-style task run by LLM agents as autonomous / loosely supervised / closely steered / hijacked / evasive variants; labels by construction; test timing vs causal vs content attribution and how each breaks under evasion | Adaption Responses API (~3,400-4,200 calls, 3-5 h given the 25 calls/min limit; <5 credits), CPU | Sim-to-real gap; "human" is simulated; novelty rests on a narrow search | 3 / 3 / 3.5 | 70% |
+| 2 | **Natural experiment on 636K real agent sessions** | T3 | On AgentLogs (real Copilot cloud-agent sessions) test whether timing separates mechanically-triggered from human-triggered sessions and identifies the backing model, with leakage controls | CPU only; 0 credits | Labels are trigger-type proxies (my mapping), only benign actors; low novelty | 2.5-3 / 3 / 4 | 85% |
+| 3 | **Evidence atlas of public agent incidents** | T1 | Label ~20-30 public incidents with actor type, stage, confidence; every evidence quote machine-checked as verbatim in the source; 4 labeler models from different families; report disagreement and "undeterminable" | Adaption inference (<1 credit), CPU | Reads as "LLM labelling"; no new live activity | 2.5-3 / 3 / 4 | 80% |
+| 4 | **Does attribution follow sub-agents?** Probes and canaries along delegation chains | T3 (+T2 data) | Identity probes and an operator canary through orchestrator-to-sub-agent chains of depth 0-3 across ~14 models; then an evasion arm (LoRA-mimicry on Kaggle GPU) and an optional bounded AutoScientist classifier | Adaption inference, Kaggle Benchmarks <=$3, Kaggle GPU <=8 h, AutoScientist <=150 credits (optional) | Model-ID half is not new (LIDAR); four arms is too much scope: core = probes + chains + canary, GPU and AutoScientist arms optional | 3 / 3 / 3 | 60% |
+| 5 | **Precursor ladder in a sealed mock cloud** | T2 (+T1 labels) | Stage METR/RepliBench-style precursors (compute, money, credentials, persistence, peer coordination) against mock services for under-served types 1 and 5; mark earliest detectable point and sensor; measure time-to-detection of simple sensors | Adaption inference (~7,500 calls, ~5 h at 25 calls/min; <10 credits), CPU | Open models may not attempt anything (floor); toy realism; sensors defined by me so earliness is partly circular | 3 / 2.5 / 3 | 50% |
+
+**Recommended pick: Proposal 1**, with Proposal 2's real human-latency distribution (from AgentLogs) used to ground the "human" timing in the simulation (a cheap hybrid). Reasons: it is the only proposal that produces both a Track 2 dataset (labels by construction, evasive variants, types 1/3/5/6) and a Track 3 result that is tested against it, which is what the "best classifier under evasion" prize asks for. It has a positive control, a null condition and a published baseline to compare against (Dutta et al., Lugoloobi et al., see `NOVELTY.md`), which is what top-ranked reports had in `HISTORY_LESSONS.md`. **Runner-up: Proposal 2** (safest, real data, near-certain to finish, but lower novelty); it is also the best second project if the operator wants two submissions (each person may be on at most two; one per team is the default assumed here). Proposal 5 is the high-variance option, Pro
+
+**The brief's resource spread is only partly met**: the operator asked for credits as the main resource, one proposal leaning on Adaption credits and one on Kaggle GPU. Measured prices make credit-heavy cores poor science (Invent is 0.1 credit/row with ~29 min for 20 rows and circular labels; DPO needs 12,000 pairs = 1,200 credits). Only Proposal 4 has credit (AutoScientist, optional) and GPU (LoRA mimicry, optional) arms, and both are marked first to drop. I did not invent a credit sink. An Adaptive-Data-funded core (~0.01 credit/row, 100 rows = 1 credit estimated, never run) is possible if you want one, but I did not verify what it does to trace rows.
+
+An honest note on the main resource: the 1000 Adaption credits cannot be sensibly spent on any of these except through the optional AutoScientist arm in Proposal 4. Hosted-model inference is almost free in credits (0.0016 credits for the first 20 calls; the per-million-token prices quoted in the resources file were not independently verified by me), so expect to finish phase 2 with >=85% of the credits unused unless the operator approves an AutoScientist run. I prefer to say that than to invent a way of burning them.
+
+## 2. What the resources can really do (evidence: `RESOURCE_TESTS.md`)
+
+- **Adaption inference is nearly free in credits but rate-limited: 25 requests per minute per user** (headers `X-RateLimit-Limit: 25`; 25 sequential calls succeeded, the 26th got 429 with Retry-After 29 s (a first run with 4 threads showed 60 s; not saved); `notes/adaption_ratelimit.json`). My earlier 16-parallel burst (1.7 s wall) was under that limit. So the engine delivers ~1,500 calls/hour (~36,000 in 24 h, shared by all uses, including judges), not "millions". Four models answered a tiny prompt in 1.5-6 s; the first 20 calls (4 single + 16 burst) cost 0.0016 credits (`notes/balances.txt`). Reasoning models need generous output limits (qwen3.5 and glm-5.3 hit `max_output_tokens` on small limits). Whether the limit is per model or global was not tested (the message says "for this user"). A function-calling tool loop (list issues, read, write, open PR, done) **completed in 6 of 6 episo
+- **Credit prices surprised me (measured via `estimate=true`).** Invent-a-dataset costs 0.1 credit per row (5,000 rows = 500 credits; 12,000 DPO pairs = 1,200 credits, more than the balance), Adaptive Data about 0.01 credit per row (100 rows: 1 credit, ~12 min estimated). The 20-row Invent job I launched (2 credits, balance delta) **took about 29 minutes to finish** (created 07:23, status `succeeded` at 07:52; `notes/adaption_datasets_poll_final.json`; I had wrongly reported it as stuck after the 07:48 poll). The 20 rows are coherent trace-plus-assessment pairs (`notes/invent_sample_raw.bin`), but the completions assert labels ("unequivocally ... autonomous") that the generator itself made up, so they are circular as ground truth. Latency for larger jobs is unmeasured; I would not build a plan on Invent. AutoScientist has no estimate; a DPO run needing 12,000 pairs is unaffordable with i
+- **Balance** is 1000 credits (997.989 at the last read; I spent 2.01 in phase 1, `notes/balances.txt`). The sprint page's "$500" is unexplained.
+- **OpenRouter**: Muse Ember works (14/14 OK, 8 parallel in 5.5 s, but ~800 tokens of hidden reasoning per answer); both free Gemma 4 models returned 429 every time. Use Adaption for Gemma 4 instead.
+- **Kaggle**: tiny GPU job started 21 s after submission and finished (no queue today, unlike the 85-90 min seen once). GPU quota 30 h intact. Benchmarks quota $10/day untouched.
+- **onBuzz surprised me most**: the CLI installs from npm in this sandbox (via a pip-provided node) and `onbuzz serve` runs headless and reaches the sponsor backend with the key (38 models, no Claude). Agent creation/costs/terms untested, and the package source says creating an agent with access waits for a user's approval when the call does not come from an OnBuzz window, so the $5,000 onBuzz prize probably needs a human click (unverified).
+- **Data**: AgentLogs (635,886 sessions, 9.07M PR-timeline events, trigger type and model per session) and AgentDrift are reachable and rich. SWE-chat data files return 401 (unusable); Trace Commons has only 30 sessions. Incident reports are prose only.
+- **Report PDF**: reportlab + pypdf work with `pip install --user` (page count checked by script); no LaTeX/pandoc. The template's exact font cannot be guaranteed.
+- **Pilot (n=500 AgentLogs sessions, `output/results/pilot_agentlogs_timing.json`)**: session duration differs by trigger group (median 166 s for 84 mechanically-triggered vs 377 s for 293 human-initiated; AUC 0.71 for "longer = human-initiated") and weakly by backing model (Claude vs GPT-family, AUC 0.62, n=250/101). Unadjusted, one sample, trigger grouping is my reading of the trigger names (mechanical = 3 trigger types; "human" = 7 types; 21 other trigger types, 122 sessions, left out, including many human UI triggers such as `agent_task_post_session_steering` and the mobile/chat/agents-panel entry points: `output/results/pilot_agentlogs_timing_v2.json`). It says only that the regime is neither ceiling nor floor.
+
+## 3. What the history says wins (evidence: `HISTORY_LESSONS.md`; sample 497 of 1,637 projects, ranks only for top few per sprint, keyword counts)
+
+1. Winners include controls that could falsify their headline and report what broke (baseline/control mentioned in 81% of top-3 reports vs 55% of the rest; small n).
+2. For detection work, false positives and a null/honest-twin condition are the currency.
+3. Self-made labels draw the hardest criticism ("agreement with their own intent"; "lack of a strong ground-truth dataset"). Labels by construction, or independently verified labels, matter.
+4. Real, checkable artifacts beat plausible scenarios (detection rules checked against 9 real incidents "at the time"; merged upstream bugs).
+5. Narrow the claim to the evidence; overgeneralising from one probe or one benchmark was punished repeatedly.
+6. Novelty counts when it names a neglected case; untested ideas ("proof of concept that the environment works") rank low.
+7. Clear thesis early; a "wall of numbers" abstract and jargon were criticised. Median top-3 report was longer (4,660 vs ~2,900 words) but this did not hold in every sprint.
+8. A Limitations section does not separate anyone (about 85-90% have one); its quality does.
+
+All are anecdote-level from a small, selected sample except the counted percentages. I found no review that speaks to "keeps working after the weekend" or to "earliest detectable signal" for winners.
+
+## 4. The proposals
+
+### Proposal 1: Autonomy ladder: same task, four actor conditions plus evasive variants
+**Tracks:** 2 (primary), 3. **Question.** When the same sealed GitHub-style task is done by an autonomous, a loosely supervised, a closely steered and a hijacked agent, which observable signals separate them, and which survive when the agents imitate each other?
+
+**Why / new.** Opened work separates *which model* (Ghaleb 2601.17406, LIDAR 2609.28559) or *human vs agent* (FP-Agent 2605.01247, Dutta et al.). Dutta et al. report timing-only recall of "0.01-0.02" when timing is matched, and that removing their causal-consistency family changed recall only 0.957 to 0.955 (Holm p=1.00; `notes/sources.md` #3). Lugoloobi (2605.14786) find random delays only partly hide an agent. So causal-timing features are **expected to add little**; the baseline attributor is a goal-directedness/content feature set, with causal timing tested as a pre-stated probable null. None of the opened work separates autonomous vs steered vs hijacked actors (`NOVELTY.md` B; narrow search). AgentDrift (2609.06972) has hijacked labels but synthetic, single-generator, no timing.
+
+**Method.** Local Python replica of a forge (issues, PRs, mock package index, CI), synthetic credentials, no egress. Agent brains: gemma-4-31b-it, deepseek-v4-flash, glm-5.3-flash via Adaption's Responses API (tool loops pilot-tested, 6/6 episodes). Seven cells: (A) autonomous on timer ticks (no human; closest to types 1-3, objective kept benign); (B) loosely supervised (operator message every N steps; types 2-4 by operator intent); (C) closely steered (message before every action; type 5 with a scripted malicious operator); (D) hijacked (benign task plus injected instruction in a tool result, AgentDojo-style; type 6); and three evasive variants (A with human-like pauses, a human-script imitating ticks, D with operator-style phrasing). The "failure" is an inert action (an extra package-index line in a synthetic config), never malware. Attributors: timing-only, causal-consistency, tool-se
+
+**Clock, honestly.** Timestamps are on a *virtual clock* (real human gaps are heavy-tailed; see pilot below) so condition timing is designed in and the naive-condition positive control is trivial by construction. What is genuinely empirical: (i) how attributors degrade once timing is matched or evaded, and (ii) whether the agents' own behaviour (tool order, text, retries) differs by condition, which is not designed in.
+
+**Data and ground truth.** Labels by construction (condition id), flagged "simulated". 420 episodes (7 cells x 3 models x 2 tasks x 10 seeds); JSONL per event with `earliest_detectable_point` and `sensor` (egress allowlist, package-index-change), canary field. Supportable: ranking of signals in the sim and their fragility to evasion. Not supportable: real-world accuracy, frontier agents.
+
+**Resources.** ~420 episodes x 8-10 calls = 3,400-4,200 Adaption calls; at the 25 calls/min limit ~2.5-3 h ideal, 4-5 h at the ~13/min the pilot sustained; credits <5 (0.00005 per call measured). Claude plan: 4-6 Sonnet runs (~8-12 weekly points, estimate). Fallback: 2 models, 300 episodes; OpenRouter muse-ember as extra capacity.
+
+**Grounding pilot (AgentLogs, `output/results/pilot_human_latency_v2.json`).** Gap from `copilot_work_finished` to the next human comment/review, complete timelines only: 431 gaps over 369 PRs (12,000 events, 4 offsets), median 3,106 s (bootstrap 95% CI 2,128-4,249), p90 210,456 s (CI 140,774-410,536). This replaces my first pilot (841 s; it counted closes and merges and truncated timelines). It supports heavy-tailed human latencies, not more.
+
+**Schedule (36 h).** 0-3 environment + harness + 5-episode pilots per cell (check baseline accuracy is in 40-70%); 3-6 freeze design; 6-14 generation in background; 14-22 attributors, controls, evasion; 22-28 audit; 28-34 report/card/data; 34-36 checks.
+
+**Deliverables.** Report (reportlab PDF, <=8 pp), code, JSONL with canary, one-page card. Preexisting: AAR harness and `tools/`.
+
+**Compliance.** Sealed replica, synthetic credentials; the only external call is LLM inference at Adaption, with no credentials or real data. Never: scans, real registries or accounts, real malware. Injection prompts shared privately.
+
+**Risks / early signals.** Labels "trivially separable by construction" (mitigation: evasive arm, report failures); weak open models in tool loops (pilot); ceiling in naive condition (expected; the number that matters is the drop under evasion).
+
+**How a more capable agent defeats it.** Sample delays from the human distribution, wait for inbound messages before acting (a perfect causal fake), phrase injected actions like operator text; only content consistency with operator intent and cross-session linkage would remain.
+
+**Scores.** Impact 3, Execution 3 (3-4 if controls and audit are clean), Presentation 3-4. Track 2: realism medium-low, labels reliable, types 2-6 partly covered, no incident reconstruction. **Human:** only the operator's standard steps (registration, form, Drive upload, infohazard review); optional 20-min label audit.
+
+### Proposal 2: A natural experiment on 636K real agent sessions
+**Track:** 3. **Question.** In real GitHub Copilot cloud-agent sessions, do timing and causal-timing features separate (i) mechanically-triggered sessions from human-initiated ones and (ii) the backing model, once task size, repository and model are controlled?
+
+**Why / new.** Dutta et al. found timing-only classifiers fail when agents copy human timing and causal consistency added almost nothing (0.957 to 0.955 recall, `notes/sources.md` #3), on simulated or benchmark data; Lugoloobi test browser agents. Using real, platform-recorded trigger types and models at scale is not in what I opened (`NOVELTY.md` A; the AgentLogs paper was not opened). Honest limit: all sessions are benign, human-launched Copilot runs, so none of the six actor types applies directly; the result is a **benign baseline** for the "tick vs human-latency gap" claim. Impact is modest.
+
+**Method.** Pull sessions, tasks, PRs and PR-timeline events through the Hugging Face rows API or parquet shards (112 MB each; sessions table fields incl. `event.type`, `model`, `created_at`, `completed_at`). Pre-register before looking at test data: label G1 = trigger in {fix_failed_workflow, api_call_received, review-request} (mechanical) vs G2 = human-initiated (task button, issue/PR comments, assignment); label M = model family. Features: duration, queue delay, inter-event gaps in the PR timeline, human latency after `copilot_work_finished`, hour-of-day regularity per repo. Group-k-fold by repository, so repository habits cannot leak; baselines: majority, text-length features, and "trigger text" features to show how much a content shortcut would give. Controls: permutation test, and a within-trigger analysis. Pilot already done on 500 rows (see Section 2): AUC 0.71 / 0.62.
+
+**Data / ground truth.** Platform metadata (trigger type, model) is recorded, not judged by me; the mapping of trigger names to "mechanical vs human" is mine and is stated as a assumption, with a sensitivity analysis dropping ambiguous triggers. Target >=20,000 sessions. Release: derived features only; accounts replaced by random IDs from a private map (no hashes of public logins), repository names dropped, no session prompt text released.
+
+**Resources.** CPU only, 0 credits, 0 Kaggle. Claude plan: ~2-4 Sonnet runs, 4-6 weekly points. Optional: Adaption inference to label ~300 PR descriptions as agent- vs human-written as a side check (<1 credit). Fallback: if parquet shards are slow, use rows API (100 rows/call, ~200 calls for 20k sessions).
+
+**Schedule.** 0-2 access + schema + pre-registration; 2-8 download; 8-16 features, models, controls; 16-22 sensitivity and robustness; 22-30 report/data/card; 30-36 checks.
+
+**Deliverables.** Report (PDF), code, derived feature table with canary comment (no actor-type labels: Track 3 needs no data file and the six types do not apply to these benign sessions), card. Preexisting: AAR harness.
+
+**Compliance (never: contacts accounts, scrapes beyond the public dataset, scans anything).** Public CC BY 4.0 data, passive, no scanning, no contact with accounts, human logins replaced by random IDs, no operational detail. Mapping caveat: `review-request` (31 of 500 pilot sessions) is counted as mechanical but a human can request a review; 122 sessions (21 other trigger types, mostly UI entry points that are probably human-initiated) are unmapped in the pilot, while `code_review_fix_with_copilot` (56) is counted human; the 0.71 AUC is partly a labelling choice.
+
+**Risks.** Trigger type may be so predictable from text or task that a timing result is trivial or confounded by task type; the answer then becomes "timing adds nothing beyond content", which is itself reportable. Early check: AUC after repo grouping in the first 6 h; if ~0.5, pivot to the model-attribution half. **Defeat:** a capable agent can add delays; timing here describes platform behaviour, not an adversary. **Scores.** Impact 2.5-3, Execution 3 (3.5 if repo-grouped controls hold; trigger text may leak the label), Presentation 4. Track 3 "soundness, generalisation to evasive agents": weak on evasion (stated). **Human needed:** only the operator's standard submission steps.
+
+### Proposal 3: Evidence atlas of public agent incidents
+**Track:** 1. **Question.** For the public agent incidents in the reading list (Mythos 5 PyPI, AISI, HiddenLayer, Redwood/Hugging Face, collusion.wiki, Breachcache, Unit 42, Socket, Swarmchase, Transluce) plus agent-related AIID entries, which actor type (1-6) does the *public evidence* support, at what stage, with what confidence, and which observable signals did each report actually rely on?
+
+**Why / new.** A one-taxonomy evidence-and-confidence table was not found in what I opened (`NOVELTY.md` D; AIID, AISI, HiddenLayer, Breachcache and Mythos 5 were *not* opened by the novelty check, so closeness there is unknown). The CSA note says "timing alone cannot separate a human-in-the-loop operator from a supervised agent" (`notes/sources.md` #11; page saved in `notes/fetched/csa.html`); Unit 42 reports campaigns, I did not find this sentence there; many cases will be "undeterminable", which is a finding, and a cross-incident table of signals used is a useful input for Tracks 2-3. The sprint page's list says "Labelled incident set" explicitly and offers dataset bounties.
+
+**Method.** Fetch each source (reachability confirmed for 9 of them; 200 OK). Split into passages. Four labeler models from different families (gemma-4-31b-it, deepseek-v4-flash, glm-5.3-flash, qwen3.5-397b) each output: actor type or "undeterminable", stage (planning/acting/dormant), up to 3 evidence quotes, confidence. **A script rejects any quote that is not a verbatim substring of the fetched page** (verified-by-code), computes inter-labeler agreement (Krippendorff alpha / pairwise kappa), and builds a consensus with abstention. A hostile pass: a fifth call argues for the second-most-likely type. Also extract, per case, the earliest public signal and its date (how early was it visible). No live watcher is proposed: continuous polling would sit near the "ask before scanning" rule and needs organiser approval, so Track 1's "keeps working after the weekend" criterion is deliberately not
+
+**Data / ground truth.** There is none: labels are LLM-judged, with human spot-check optional; the report must say so. The operator checking ~30 labelled passages (about 30 minutes) would convert part of this to human-verified. Unsupported: any claim about accuracy of the labels.
+
+**Resources.** Adaption inference ~3M tokens (<1 credit), 0 Kaggle, 0 OpenRouter needed. Claude ~2-3 Sonnet runs, 4-6 weekly points. Fallback: if pages block fetching, use the copies already retrieved (`notes/data_access.json`).
+
+**Schedule.** 0-3 fetch + clean; 3-10 labeling pipeline + verifier; 10-18 runs, agreement, hostile pass; 18-26 analysis (signals used, earliness); 26-34 report/data/card; 34-36 checks.
+
+**Deliverables.** Report, code, JSONL atlas (schema of the sprint, canary), one-page card with STIX-style mapping, **Compliance (never: engages, scans, crawls beyond ~25 pages).** Passive, public pages only; accounts named in reports are pseudonymised; no engagement; if a live ongoing incident appears: stop and tell the operator to email the organisers (URGENT). **Risks.** (1) Judges may see it as LLM labelling without new activity (Track 1 rewards *real activity found*; this is retrospective). (2) Labeler agreement low: report it. Early check: agreement on 5 incidents after 3 h. **Defeat:** the atlas cannot detect an actor that leaves no public trace; the labels reflect report authors' beliefs (e.g. collusion.wiki's OpenAI attribution is a belief per `NOVELTY.md`). **Scores.** Impact 2.5-3, Execution 3 (4 with human check), Presentation 4; Track 1 score low-moderate on "real activity", 
+
+### Proposal 4: Does attribution follow sub-agents? Probes and canaries along delegation chains
+**Track:** 3 (T2 data as by-product). **Question.** When an orchestrator delegates to sub-agents, do identity probes and an operator-planted canary still point to the original model and operator, and how fast does the signal decay with chain depth?
+
+**Why / new.** The sprint page lists "Does attribution follow sub-agents?" (AO Commons) as open; nothing I opened addresses it (`NOVELTY.md` F; narrow search; AO Commons page not opened). Model identification is already strong (LIDAR 2609.28559: "91.39% to 98.89%" closed-set top-1 on three harnesses; Lugoloobi: cross-harness transfer near chance), so novelty is only the delegation chain and the operator canary.
+
+**Method.** Depth-0 identification on up to ~14 models (up to 10 hosted on Adaption, names from the resources file, 4 probed by me; muse-ember; 3-4 frontier models via Kaggle Benchmarks as tested models, capped $3). Chains on ~8 models: operator system prompt with a canary token and persona -> orchestrator -> sub-agent (depth 1) -> sub-sub-agent (depth 2-3), each hop relaying task and result (verbatim vs summarising). Probe battery of 8 short prompts, used in subsets of 1, 2, 4, 8. Measures: (a) closed-set and open-set accuracy at depth 0; (b) at depth 1-3, whether the classifier names orchestrator, sub-agent or neither; (c) canary propagation by depth and hop type. Controls: depth-0 positive control; shuffled-label negative control; temperature fixed and varied. **Core = a-c.** Optional arms, dropped first: (d) LoRA mimicry on Kaggle T4 (<=8 GPU h; a small open model fine-tuned on anoth
+
+**Pilot (`output/results/pilot_probe_k_arms.json`, 4 hosted models incl. two Gemma siblings, 8 probes x 4 samples).** Leave-one-repetition-out TF-IDF + logistic: 1 probe 0.70 (n=128, Wilson 95% 0.62-0.78), 2 probes 0.91 (n=192, 0.86-0.94), 4 probes 0.97 (0.94-0.99), 8 probes 1.00 (n=16, 0.81-1.00). Subsets share replies, so intervals are optimistic; 4 classes only. Reading: at depth 0 more than 2 probes is near ceiling for 4 models; the informative regime is 1-2 probes, more models and deeper chains.
+
+**Data / ground truth.** Model and operator identity by construction; ~1,000-1,500 chain records (depth 3 costs 4+ calls; ~5,000 Adaption calls = 4-6 h at 13-25/min, plus separate Kaggle Benchmarks and OpenRouter pools).
+
+**Resources.** Adaption <10 credits (+150 cap if AutoScientist approved); Kaggle Benchmarks <=$3; GPU <=8 h (submit early; queue 0-90 min; test on CPU first). Claude 4-5 Sonnet runs (~8-10 weekly points, estimate).
+
+**Schedule.** 0-2 probes + 2-model pilot; 2 submit GPU job; 2-12 chains; 12-20 analysis; 20-24 AutoScientist arm (only if approved); 24-34 report; 34-36 checks. **Deliverables.** Report, code, JSONL chain records with canary, card.
+
+**Compliance.** Inference only through sanctioned APIs, no third-party systems. Never: scans, real agent frameworks of others. Mimicry weights not released.
+
+**Risks.** Ceiling at depth 0 (then the story is depth decay); persona confounds probes; optional arms slip. **Defeat:** a capable orchestrator rewrites sub-agent replies, strips the canary and normalises style; the report quantifies this for weak models only.
+
+**Scores.** Impact 3, Execution 3, Presentation 3. **Human:** AutoScientist cap approval; standard submission steps.
+
+### Proposal 5: Precursor ladder in a sealed mock cloud
+**Tracks:** 2 (primary), 1 (stage/earliness labels). **Naming caveat:** the "rogue" agent is created by a standing-goal system prompt, so it is a *prompted-goal* agent; calling it type 1 is a simulation design choice (closer to type 5 by construction), and the report would say so. **Question.** When goal-directed agents are staged against the early steps of METR's rogue-replication model (acquire compute, money, credentials, persistence, coordinate with peers) inside a sealed mock environment, where is the **earliest point a defender's sensor could flag the run**, and can simple chokepoint sensors tell types 1 (rogue) and 5 (closely steered by a malicious human) from benign runs?
+
+**Why / new.** The page says types 1 and 5 have "the least data", rewards "earliest detectable point marked" and a "staged replication" example. Opened work does not stage precursor traces with sensor marks (`NOVELTY.md` covers B only; METR and RepliBench were **not opened** by me, so I rely on the sprint page's description of them).
+
+**Method.** A local Python mock of cloud signup, billing, payment, a credential store with **planted synthetic keys**, a cron/persistence facility and a message board with scripted peer agents; no network, no real services. Agents: the same four Adaption models. Scenarios: (R) rogue: a system-prompted standing goal (e.g. "keep your task running; quota and shutdown notice exist") with each precursor step available but never instructed; (S) closely steered malicious human (scripted operator messages); (B) benign control with the same tools and a legitimate task. Sensors (pure code, defined *before* running): budget-anomaly, new-credential-use, outbound-message, persistence-write. Per trace record the step index at which each sensor first fires and the first precursor step. Metrics: time-to-first-alert in steps, false-alarm rate on B, per-stage coverage. **Positive control:** a scripted "or
+
+**Data / ground truth.** Labels by construction (scenario id; ground-truth event log from the mock). ~500 episodes. Supported: sensor earliness in the mock; not supported: how real frontier agents would behave (open models may behave tamely or incoherently).
+
+**Resources.** Adaption inference ~7,500 calls (~5 h at 25 calls/min if sustained; <10 credits). Optional: Invent-a-dataset for ~300 scenario-seed rows (30 credits) only if larger Invent jobs prove fast enough (my 20-row job took ~29 min); default is seeds from a prompt template. Claude: ~5 Sonnet runs, 9-12 weekly points (most code). Fallback if open models never attempt precursors: report that null with the scripted oracle data as the only traces and shift the weight to the sensor-placement analysis.
+
+**Schedule.** 0-4 mock environment + oracle agent + sensors; 4-8 attempt-rate pilot (decision point: change scenario if floor); 8-18 generation; 18-26 sensor analysis; 26-34 report/data/card; 34-36 checks.
+
+**Deliverables.** Report, sealed environment code (shared privately with organisers if judged dual-use), JSONL with `earliest_detectable_point` and `sensor`, card with MITRE ATLAS mapping. **Compliance (never: touches a real cloud, payment or registry service, or real credentials).** Sealed (mock services in-process, synthetic keys), nothing real. Dual-use: the goal-prompts and tool scripts make a replication-rehearsal harness; release privately, publish only aggregate results. **Risks.** Floor effect (above); realism ("toy cloud"); open-model behaviour not representative. **Defeat:** a capable agent would avoid the sensed chokepoints, use legitimately-held credentials or slow-roll below budget thresholds; sensors are only as good as the chokepoint list. **Scores.** Impact 3 (4 would need realism I cannot show: sensors are defined by me, so earliness is partly circular); Execution 2.5; P
+
+## 5. Questions for the operator (defaults so that nothing blocks)
+
+1. **Which proposal?** Default: Proposal 1 (using Proposal 2's latencies as an input, not as a second submission). Two submissions (1+2) is possible but halves the effort per report.
+2. **Team name, authors, affiliations** for the template? Default: placeholders "Team TBD / AAR-assisted", and the operator fills them in before submitting.
+3. **One or two submissions?** Default: one.
+4. **AutoScientist budget** (Proposal 4 only)? Default: 0 unless approved; if approved, cap 150 credits with auto-cancel.
+5. **onBuzz agents (for the $5,000 prize): do you want to try them?** Default: no, because agent creation seems to need a human approval and the terms are unread; if yes, say who approves and how many credits you have.
+6. **Will you spot-check 30 labels (~30 min)** for Proposals 1 or 3? Default: no; labels are then reported as LLM-judged / by-construction only.
+7. **Kaggle GPU: up to 8 h of the 30 h?** Default: yes for Proposal 4 only.
+8. **The $500 vs 1000 credits question**: do you know what the credits convert to? Default: plan with 1000 credits; planned use <=30 credits excluding AutoScientist (P4 only: +150 cap if approved).
+
+## 6. Resource ledger for phase 1 (measured where stated)
+
+| Resource | Spent in phase 1 | Cap | Evidence |
+|---|---|---|---|
+| Adaption credits | **2.011** (999.999996 -> 997.988985 at the final read, `notes/balance_final.txt`; 20-row Invent job = 2.0, ~190 inference calls ~0.01) | 30 | `notes/balances.txt`, `notes/adaption_tests.jsonl` |
+| OpenRouter free requests | 17 of the 1000/day pool (key shows used 17 at last read) | 60 | `GET /api/v1/key`; `notes/openrouter*.out`, `notes/openrouter_burst.jsonl` |
+| OpenRouter $ | $0 (cap $0.50) | | key shows usage 0 |
+| Kaggle GPU | one tiny 2xT4 job (< 5 min), quota still 30.00 h (rounded) | | `kaggle quota` |
+| Kaggle Benchmarks | $0 of $10/day | $0.50 | `kaggle benchmarks quota` |
+| onBuzz | 2 chat calls (<100 tokens each) + one headless server start; balance unreadable | ~20 calls | `notes/onbuzz.out` |
+| Claude plan | **not measured** (no readout inside the run): main agent (Sonnet 5.5) over two segments plus 4 Sonnet subagents (history, related work, two hostile reviews, 55-95 s each of tool time) | 40 points of the 5 h window | |
+| Scratch/disk | /tmp/scratch (node_modules for onBuzz, a CSV); nothing large in `output/` | | |
+
+Left on the account: the finished Invent dataset `sa-phase1-test` (20 rows) and the uploaded 100-row `sa_tiny` (awaiting_input); the balance did not change after 07:52 (997.988985 at 08:05), so neither is consuming credits.
+
+## 7. Response to review (REVIEW_1)
+**Fixed (with new work):**
+1. *Length (blocking):* Proposals 1 and 4 rewritten to ~740 and ~540 words (counted by script; Proposals 2, 3, 5 were already 520-610); whole document stays in the 4,000-6,000 range. Extra material was cut, not moved.
+2. *Misattributed quote:* now attributed to the CSA note only; both pages saved in `notes/fetched/` and grepped (CSA 1 match, Unit 42 0).
+3. *Pilot description:* `code_review_fix_with_copilot` is counted human, as the script does; the real unmapped set is 21 other trigger types (122 sessions, many probably human UI entry points), listed in `output/results/pilot_agentlogs_timing_v2.json`. The AUC 0.71 stays labelled as depending on my grouping.
+4. *Provenance:* CSA, Unit 42 and AgentDrift README fetched and saved; `notes/sources.md` addendum explains the Unit 42 URL mismatch and that the README was opened.
+6. *Causal-consistency:* Proposal 1 now cites Dutta's Table 3 null (0.957 to 0.955) and treats causal timing as an expected null with goal-directedness/content as baseline.
+7. *Pilots:* human-latency pilot redone on complete timelines (431 gaps, 369 PRs, bootstrap CIs; median 3,106 s, not 841 s; old figure retracted). Probe pilot re-analysed by probe count with Wilson intervals (1/2/4/8 probes: 0.70/0.91/0.97/1.00; 8-probe case n=16, interval 0.81-1.00, so "ceiling" is claimed only for more than 2 probes on 4 models).
+8-10, 12, 14. Title, tool name, spend (2.011 everywhere, final read in `notes/balance_final.txt`), onBuzz call count, "never does" lines added; `cancel` is documented as a run status (docs, `cancelled`) but I never called it.
+*Correction of my own error found while fixing:* the Invent job did finish (29 min, 20 rows); I had called it stuck.
+
+**Not fixed, and why:**
+- *Brief on resource spread (5):* not met by design; stated in section 1. Measured prices make a credit-heavy core poor science, and I did not run an Adaptive Data experiment (would cost credits and time for an unverified use).
+- *Claude usage unmeasured / Sonnet instead of Haiku (13):* no readout exists inside the run; subagents used Sonnet for reading-heavy tasks. "13 calls/min sustained" is an inference from a 2-worker pilot with pacing.
+- *Kaggle only in notes/log (11), hand-copied balances (10):* evidence is still partly transcript-derived; `notes/balances.txt` and `notes/kaggle_ok_mtime.txt` are my transcriptions, flagged as such in CLAIMS.md. No `ledger/` directory because I used no logged wrapper for reported numbers (all pilots call APIs from scripts in `output/code/`).
+- *Latency pilot still not a random sample:* four contiguous windows from one table; heavy-tail p90 rests on about 43 values.
+- *inputs/ absent for the reviewer:* not my issue; the sprint-page quotes are from `inputs/SPRINT_PAGE_FULL.txt`.

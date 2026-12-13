@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Block (<= MAX seconds, default 540, hard max 570 so one tool call) until a Kaggle kernel leaves QUEUED/RUNNING.
+# Usage: tools/kaggle_wait OWNER/SLUG [MAX]. Prints the final status line; when COMPLETE: kaggle kernels output OWNER/SLUG -p DIR
+export PATH="$HOME/.local/bin:$PATH"; S="$1"; M="${2:-540}"; [ "$M" -gt 570 ] && M=570
+end=$(( $(date +%s) + M ))
+while :; do
+  st=$(kaggle kernels status "$S" 2>&1 | tail -1)
+  case "$st" in *QUEUED*|*RUNNING*|*NEW*) ;; *) echo "$st"; exit 0;; esac
+  [ "$(date +%s)" -ge "$end" ] && { echo "$st (still waiting after ${M}s; call again)"; exit 0; }
+  sleep 30
+done

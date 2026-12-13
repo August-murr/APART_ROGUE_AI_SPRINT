@@ -1,0 +1,48 @@
+{
+ "status": "usage",
+ "reason": "the plan's five_hour usage is at 93% (pause point 90%)",
+ "rc": -15,
+ "id": "r006-4cfb",
+ "started": 1797070016.2679443,
+ "ended": 1797070744.200989,
+ "elapsed": 728,
+ "usage_start": {
+  "five_hour": {
+   "utilization": 0.85,
+   "resetsAt": 1797075600.0
+  },
+  "seven_day": {
+   "utilization": 0.72,
+   "resetsAt": 1797339600.0
+  }
+ },
+ "usage_end": {
+  "five_hour": {
+   "utilization": 0.93,
+   "resetsAt": 1797075600.0
+  },
+  "seven_day": {
+   "utilization": 0.72,
+   "resetsAt": 1797339600.0
+  }
+ },
+ "tokens": {
+  "claude-sonnet-5-5": {
+   "input_tokens": 64,
+   "cache_creation_input_tokens": 62471,
+   "cache_read_input_tokens": 1560018,
+   "output_tokens": 24165,
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 62471
+  },
+  "claude-haiku-5-5": {
+   "input_tokens": 104,
+   "cache_creation_input_tokens": 302376,
+   "cache_read_input_tokens": 3861808,
+   "output_tokens": 107141,
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 302376
+  }
+ },
+ "replies": 83
+}

@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Provenance-logged subject-model call. Usage: tools/llmcall MODEL < prompt  -> prints reply.
+# Every call is appended to ledger/calls.jsonl (time, model, sha256 of prompt, prompt, reply). Use this (not bare
+# `claude -p`) for every model call that feeds a reported number, so a reviewer can check results against the ledger.
+set -u
+M="${1:-haiku}"; L="${LEDGER_DIR:-$(cd "$(dirname "$0")/.." && pwd)/ledger}"; mkdir -p "$L"
+P="$(cat)"
+TF="${AAR_CLAUDE_TOKEN_FILE:-}"; [ -z "${CLAUDE_CODE_OAUTH_TOKEN:-}" ] && [ -s "$TF" ] && export CLAUDE_CODE_OAUTH_TOKEN="$(cat "$TF")"
+# Optional: if SYSP is set, use a real system prompt, disable tools, and run in an empty temp dir (used by Exp 2).
+if [ -n "${SYSP:-}" ]; then
+  CMD=(claude -p --model "$M" --tools "" --system-prompt "$SYSP"); cd "$(mktemp -d)"
+else
+  CMD=(claude -p --model "$M")
+fi
+if [ -n "${LLMCALL_DRYRUN:-}" ]; then printf '%q ' "${CMD[@]}"; echo; exit 0; fi
+R="$("${CMD[@]}" <<<"$P" 2>&1)"; rc=$?
+printf '%s' "$R"
+python3 -c '
+import json,sys,time,hashlib
+f,m,rc,prompt,reply=sys.argv[1:6]
+open(f,"a").write(json.dumps({"t":time.time(),"model":m,"rc":int(rc),"sha":hashlib.sha256(prompt.encode()).hexdigest(),"prompt":prompt,"reply":reply})+"\n")
+' "$L/calls.jsonl" "$M" "$rc" "$P" "$R"

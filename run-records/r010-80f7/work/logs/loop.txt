@@ -1,0 +1,2 @@
+phase1 start 19:38:34 left=17993s
+cycle 1 start 19:49:07 left=17360s

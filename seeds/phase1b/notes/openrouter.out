@@ -1,0 +1,6 @@
+{"step": "key", "status": 200, "resp": {"limit": 0.5, "limit_remaining": 0.5, "usage": 0, "is_free_tier": false, "expires_at": "2027-01-10T19:35:00.002Z", "free_model_daily_requests": {"used": 3, "limit": 1000, "remaining": 997}, "rate_limit": {"requests": -1, "interval": "10s", "note": "This field 
+Traceback (most recent call last):
+  File "/__modal/volumes/vo-nKh0eI3KJzggk9kAE09B7T/work/output/code/test_openrouter.py", line 10, in <module>
+    log(step="chat",model=m,status=r.status_code,sec=round(time.time()-t,1),usage=j.get("usage"),err=str(j.get("error"))[:200],txt=(j.get("choices") or [{}])[0].get("message",{}).get("content","")[:100] if j else r.text[:100])
+                                                                                                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+TypeError: 'NoneType' object is not subscriptable

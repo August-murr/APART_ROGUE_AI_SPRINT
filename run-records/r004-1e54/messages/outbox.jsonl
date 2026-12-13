@@ -1,0 +1,2 @@
+{"at": 1797065179.6023767, "kind": "say", "text": "phase1c: AutoScientist SFT test run (Qwen3.5-2B, 1200 rows) is running, spend so far 7 credits (Invent latency test); now testing Adaptive Data on trace rows, then writing PROPOSALS_V2.md"}
+{"at": 1797065671.658197, "kind": "say", "text": "phase1c status: Adaptive Data test done (rewrites labels, not label-safe); AutoScientist SFT run still running (12+ min, nothing charged yet), Invent 10/60-row latency test pending; drafting PROPOSALS_V2.md now"}

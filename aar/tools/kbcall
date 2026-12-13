@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+"""Free multi-model calls through Kaggle Benchmarks (operator's account: $10/day, $100/month, shared by everyone; separate
+from the Claude plan). Use for research where models are tested, compared or used as judges/subjects - NOT as a general
+agent engine. Usage: tools/kbcall MODEL [--max-tokens N] [--system TEXT] < prompt   -> prints reply.
+MODEL examples (check `kaggle benchmarks tasks models`): google/gemini-3-flash-preview, openai/gpt-oss-120b,
+anthropic/claude-sonnet-5@default, ibm/granite-4.0-h-small. Needs KAGGLE_API_TOKEN and the kaggle CLI.
+Every call is appended to ledger/calls.jsonl (model, prompt, reply, cost). Per-run spend cap: env KB_BUDGET (default $2).
+Reasoning models spend max_tokens on thinking: use >=1000."""
+import json, os, subprocess, sys, time, hashlib, urllib.request, pathlib
+args = sys.argv[1:]
+model = args.pop(0); mt = 1500; sysmsg = None
+while args:
+    a = args.pop(0)
+    if a == '--max-tokens': mt = int(args.pop(0))
+    elif a == '--system': sysmsg = args.pop(0)
+here = pathlib.Path(__file__).resolve().parent.parent
+led = pathlib.Path(os.environ.get('LEDGER_DIR', here / 'ledger')); led.mkdir(parents=True, exist_ok=True)
+envf = pathlib.Path(os.environ.get('KB_ENV_FILE', '/tmp/.kb_env_' + str(os.getuid())))
+def refresh():
+    os.environ['PATH'] = os.path.expanduser('~/.local/bin') + ':' + os.environ['PATH']
+    subprocess.run(['kaggle', 'benchmarks', 'init', '-y', '--env-file', str(envf)], check=True, capture_output=True)
+if not envf.exists() or time.time() - envf.stat().st_mtime > 5400: refresh()
+env = dict(l.strip().split('=', 1) for l in envf.read_text().splitlines() if '=' in l)
+spent_f = led / 'kb_spend.json'
+spent = json.loads(spent_f.read_text())['usd'] if spent_f.exists() else 0.0
+cap = float(os.environ.get('KB_BUDGET', '2'))
+if spent >= cap: sys.exit(f'kbcall: run budget ${cap} used up (${spent:.3f})')
+prompt = sys.stdin.read()
+msgs = ([{'role': 'system', 'content': sysmsg}] if sysmsg else []) + [{'role': 'user', 'content': prompt}]
+req = urllib.request.Request(env['MODEL_PROXY_URL'] + '/openapi/chat/completions',
+    data=json.dumps({'model': model, 'messages': msgs, 'max_tokens': mt}).encode(),
+    headers={'Authorization': 'Bearer ' + env['MODEL_PROXY_API_KEY'], 'Content-Type': 'application/json'})
+try: d = json.load(urllib.request.urlopen(req, timeout=180)); rc = 0
+except Exception as e: d = {'error': str(e)}; rc = 1
+reply = (d.get('choices') or [{}])[0].get('message', {}).get('content', '') if rc == 0 else d['error']
+c = (d.get('usage') or {}).get('cost') or {}
+usd = sum(v for k, v in c.items() if k.endswith('nanodollars')) / 1e9
+spent_f.write_text(json.dumps({'usd': spent + usd}))
+with open(led / 'calls.jsonl', 'a') as f:
+    f.write(json.dumps({'t': time.time(), 'model': model, 'via': 'kaggle-benchmarks', 'rc': rc, 'usd': usd,
+        'sha': hashlib.sha256(prompt.encode()).hexdigest(), 'prompt': prompt, 'reply': reply}) + '\n')
+print(reply)

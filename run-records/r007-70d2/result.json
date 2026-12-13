@@ -1,0 +1,48 @@
+{
+ "status": "timeout",
+ "reason": "deadline reached",
+ "rc": -15,
+ "id": "r007-70d2",
+ "started": 1797081545.1256738,
+ "ended": 1797099544.1127148,
+ "elapsed": 17999,
+ "usage_start": {
+  "five_hour": {
+   "utilization": 0.04,
+   "resetsAt": 1797097200.0
+  },
+  "seven_day": {
+   "utilization": 0.73,
+   "resetsAt": 1797339600.0
+  }
+ },
+ "usage_end": {
+  "five_hour": {
+   "utilization": 0.0,
+   "resetsAt": 1797115200.0
+  },
+  "seven_day": {
+   "utilization": 0.76,
+   "resetsAt": 1797339600.0
+  }
+ },
+ "tokens": {
+  "claude-haiku-5-5": {
+   "input_tokens": 4,
+   "cache_creation_input_tokens": 26262,
+   "cache_read_input_tokens": 26377,
+   "output_tokens": 18991,
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 26262
+  },
+  "claude-sonnet-5-5": {
+   "input_tokens": 298,
+   "cache_creation_input_tokens": 179628,
+   "cache_read_input_tokens": 16352816,
+   "output_tokens": 99090,
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 179628
+  }
+ },
+ "replies": 143
+}

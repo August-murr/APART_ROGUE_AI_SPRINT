@@ -1,0 +1,8 @@
+{"ev": "start_balance", "bal": 989.988985, "t": 1797066138.5476642}
+{"ev": "dataset", "dataset_id": "34db6083-3333-4975-a807-5d02dc00f402", "t": 1797066138.5478363}
+{"ev": "ingested", "status": "succeeded", "rows": 1200, "bal": 989.988985, "t": 1797066141.3953745}
+{"ev": "recommend", "resp": {"model": "Qwen/Qwen3.5-9B", "hyperparams": {"training_type": "lora", "n_epochs": 1.0, "learning_rate": 5e-05, "batch_size": "max", "lora_r": 16.0, "lora_alpha": 32.0, "lora_dropout": 0.0, "lora_trainable_modules": "all-linear", "lr_scheduler_type": "cosine", "min_lr_ratio": 0.1, "scheduler_num_cycles": 0.5, "warmup_ratio": 0.03, "max_grad_norm": 1.0, "weight_decay": 0.0, "train_on_inputs": false, "dpo_beta": null, "dpo_normalize_logratios_by_length": null, "rpo_alpha": null, "simpo_gamma": null}}, "bal": 989.988985, "t": 1797066144.612048}
+{"ev": "created", "run_id": "fb7cb850-7ed1-4062-b276-50e6369f433e", "status": "running", "bal": 989.988985, "t": 1797066147.5423281}
+{"ev": "poll", "status": "running", "iters": 0.0, "win": null, "bal": 989.988985, "spent": 0.0, "t": 1797066180.2054777}
+{"ev": "poll", "status": "running", "iters": 0.0, "win": null, "bal": 989.988985, "spent": 0.0, "t": 1797066213.1228333}
+{"ev": "poll", "status": "running", "iters": 0.0, "win": null, "bal": 989.988985, "spent": 0.0, "t": 1797066246.2052662}

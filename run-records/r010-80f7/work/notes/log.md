@@ -1,0 +1,11 @@
+# Log (phase 2)
+- 13:19 start. Plan: sim (7 cells x3 models x10 tasks x2 seeds), 6 signal groups, LOMO. Pilot 14 eps: all models complied -> no agent-ceiling issue.
+- Kaggle serve test submitted 13:21, still queued >4h at 17:25 (free GPU queue). Fallback chosen: classical detectors + LLM judge; AS adapters scored only if Kaggle runs.
+- Failure: first judge (glm-5.2) returned empty replies (reasoning used the token budget); discarded to results/failed_judge_glm52, switched to gemma-4-31b-it with 6000 tokens.
+- Failure: sim lost 1 episode to an API timeout (UnboundLocalError in post); refilled by rerun.
+- Hostile review 1 (self): round-1 'evasive' retraining reuses the same disguise recipes, and scripted text leaks labels -> response: added no_script view and a second round with two NEW disguises hiding both channels (120 eps). Result: text/timing detectors fall to ~0%, agent behaviour 57%.
+- Haiku reader 1 and 2 (results/haiku_reader_*.txt): found undefined codes, 'every model followed' overclaim, 95 vs 100 mismatch, 'confidently' overclaim. Fixed in report.
+- Spend: Adaption 0.68 credits (989.989 -> 989.314). Far below plan; design needed no more.
+- 2026-12-12 review 1 response: masked setup words in text_agent (analyze.py, MASK env); reran analyze/analyze2/extra; agent_only 67->66 plain, 62->62, round2 57->58; unmasked kept as *_unmasked.json. Reviewer's 61/57 not reproduced. Abstract cut to 226 words; [7] no longer cited for timing claim; LIDAR added; contrib 4 reworded; CARD/SUMMARY/CLAIMS fixed; PROPOSALS.md ledger written; pending_jobs.md written; appendix D added. Haiku reader rerun pending.
+- Haiku reader 3 (results/haiku_reader_3.txt) -> fixed Table2 chance, retrain plain-run wording, 'durable', sensor claim, speculation
+- review 2 response: end-state wording fixed; compliance-only classifier (extra.json: 21% plain) ; judge 'times hidden' corrected (times shown); card reply-lag; per-class agent results added (autonomous weak); same-condition control both cells; ledger reads logged (ledger/resource_reads.jsonl; Kaggle 0.37h now - operator maybe running notebook); operator instructions flagged untested; Haiku readers 4,5 on final text. NOT done: shared-prompt control (needs new episodes), Dutta/Lugoloobi full-text recheck.

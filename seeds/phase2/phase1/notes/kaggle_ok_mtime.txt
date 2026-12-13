@@ -1,0 +1,1 @@
+ok.txt mtime inside kaggle output archive (from 'ls -la --time-style=full-iso /tmp/kout' at 07:33:19): 2026-12-12 07:21:57; submission epoch 1797060096 = 07:21:36 UTC (notes/kaggle_submit_time.txt)

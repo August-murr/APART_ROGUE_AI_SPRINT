@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Optional quality/impact judge (the APART base judge v0, validated only on hackathon reports: winner AUC 0.77
+# for sonnet on 199 submissions). A NOISY, coarse signal; it is NOT an integrity check and was found too coarse to
+# steer research well (score moved 55->59 across 4 checkpoints in an earlier run). Costs ~1% of a 5h window per
+# sonnet call: use sparingly (once on the first full draft, once at the end).
+# Usage: tools/quality_judge REPORT.md "task / event description" OUT.json
+set -eu
+R="$1"; DESC="$2"; OUT="$3"; T="$(mktemp -d)"; H="$(cd "$(dirname "$0")" && pwd)"
+cp "$R" "$T/report.md"; printf '%s\n' "$DESC" > "$T/sprint.md"
+printf '# %s\n\n(self-written summary omitted)\n' "$(head -1 "$R" | sed 's/^# *//')" > "$T/meta.md"
+[ -z "${CLAUDE_CODE_OAUTH_TOKEN:-}" ] && [ -s "${AAR_CLAUDE_TOKEN_FILE:-}" ] && export CLAUDE_CODE_OAUTH_TOKEN="$(cat "$AAR_CLAUDE_TOKEN_FILE")"
+python3 "$H/qj/run" "$T" "$OUT"

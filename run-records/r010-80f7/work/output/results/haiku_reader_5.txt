@@ -1,0 +1,56 @@
+**1. The question (in my words)**
+- If four kinds of actor (autonomous, loosely supervised, closely steered, hijacked by injected text) reach the same end state, which observable signals tell them apart, how early, and what happens when one kind imitates another?
+
+**2. Method**
+- A sealed fake code-hosting site, with scripted "operators" and a planted issue note standing in for the actors.
+- The actor is known by construction. Each run adds one harmless config line (`extra-index-url`), which a sensor can flag.
+- 3 open models, 10 hand-written tasks, 2 repeats, 7 conditions (4 plain actor kinds, 3 disguised), giving 420 episodes. Two further disguises add 120 episodes in Section 6.
+- Simple logistic-regression detectors on six signal groups, tested leave-one-model-out, plus shuffled-label and "same condition twice" controls.
+- A Gemma judge read 140 transcripts. A fine-tuned model was planned but never scored.
+
+**3. Main results (accuracy; chance 25% for four actors)**
+- Table 1, plain / disguised / disguised after retraining:
+  - Timing: 100% / 33% / 76%
+  - Reply-lag: 80% / 69% / 72%
+  - Tool order: 55% / 52% / 56%
+  - Agent behaviour: 66% / 62% / 68%
+  - No-script: 100% / 34% / 89%
+  - All text: 100% / 100% / 100%
+- Table 2, new disguises (chance effectively 50%, since only two kinds occur):
+  - Timing: 0%
+  - Agent behaviour: 58%, with 88% on close and 28% on autonomous
+  - No-script: 1% trained on plain runs, 78% after retraining on round-1 disguises
+  - All text: 0%
+- Judge: 86% (120/140) with scripts; 35% (49/140) without.
+- Early detection: timing 97% after four events on plain runs; agent behaviour 53%.
+
+**4. Limits**
+- The "humans" are scripts. No person took part and no human checked labels.
+- Plain-run timing differences come from a virtual clock the authors set, so the perfect plain timing score is by construction.
+- Scripted text was worded per condition, so the 100% text score is a ceiling check only.
+- Each actor type gets different prompts, so agent-behaviour differences may be prompt effects. A shared-prompt control was not run.
+- Only 3 models, 10 tasks, 2 repeats, one run each. Intervals are probably too narrow.
+- Disguises are fixed recipes, and the retraining test reuses them. No adaptive adversary.
+- Judge and fine-tuning checks are single runs. The judge may recognise its own style.
+
+**5. Hard-to-follow or undefined terms (quoted)**
+- "the earliest detectable point" and "the first event that trips a sensor": the sensor is only described through two examples.
+- "No-script (timing+lag+behaviour)" and "Everything": the "Everything" row "also reads scripted text", which is only explained in a parenthetical.
+- "same condition twice" control: its purpose is explained, but not how the "chance is 50%" is set up.
+- "the hidden-word version" and "ten setup words hidden": the ten words are never listed.
+- "Round-1 disguises", "full disguise", "operator voice": the mapping between the names is only implied.
+- "closed-set accuracy" (related work), "intent consistency" and "cross-session linking" (jargon, never defined).
+- "Adaption's AutoScientist" and "a fourth call pattern used gemma-4-31b-it as judge": the service and the call pattern are not explained.
+- "masked numbers (61%, 57%)": the reviewer's numbers, with no context.
+- Title block: "[TEAM MEMBER NAMES - TO FILL] | [AFFILIATION - TO FILL]" and "[TO FILL]" in Appendix B are unfilled placeholders.
+
+**6. Contradictions and overclaims**
+- **Episode count.** The abstract and intro say 540. The Methods say 420 ("420 episodes planned and completed"). The 120 extra episodes appear only in Section 6, so the total is never reconciled in one place.
+- **End state.** Section 3 says "The 'end state' ... is the same whichever actor did the work", but the same section says the line was written in only "55% to 100%" of episodes. Appendix D admits the "every episode ends the same way" claim was wrong, but this sentence still stands.
+- **"Falls to 33%."** The abstract says timing "falls to 33% on disguised runs". Two of the three disguises score 0% and one scores 100%, so 33% is an artifact of the three-way split rather than a general failure.
+- **"Both fail systematically."** The Discussion says reply-lag and timing are "both cheap to fake and both fail systematically". Only timing's errors are shown to be systematic. Reply-lag drops to 69% and is 55–57% on new disguises, but its error pattern is not reported.
+- **Judge result.** The judge's 35% without scripts is barely above what always answering "hijacked" would score. That answer would be 40/140 = 29%, because 40 of the 140 transcripts are hijack conditions. The report notes the "hijacked" answers (130 of 140) but still presents 35% as a result.
+- **Same-condition control.** Section 5 says the 42–55% scores show "no sign of invented differences", while also saying that "three folds with no intervals cannot prove it". The 55% is above chance, so the claim is weaker than it reads.
+- **Prior work.** Appendix A says the disguise finding "is already in the public work we cite [1,3,6]". The authors only partly read [3], and [1] is described in Section 2 as recovering performance by retraining, not as a timing disguise. Appendix D also says the Dutta and Lugoloobi numbers were not rechecked.
+- **Selective reporting.** The abstract reports the 58% agent-behaviour figure on new disguises but not the 78% no-script figure, which the text attributes partly to a disguise shared with training. It also omits that the 58% is only modestly above the 50% two-kind baseline, and that the autonomous score is 28%. The body does state these caveats.
+- **Retraining.** The abstract's "lifts a no-script detector to 89%" comes with the caveat that the recipe is the same, so it is disclosed. It should not be read as robustness.

@@ -1,0 +1,31 @@
+{
+ "id": "a917451e-58a8-4563-bbb7-777fda48f50d",
+ "upload_status": "awaiting_input",
+ "row_count": 100,
+ "wait_sec": 2.1,
+ "adapt_est": {
+  "run_id": null,
+  "dataset_id": null,
+  "estimated_minutes": 12.0,
+  "estimated_credits_consumed": 1.0,
+  "estimate": true,
+  "blueprint": null,
+  "multimodal_pricing_applied": false,
+  "credit_multiplier": null,
+  "estimatedMinutes": 12,
+  "estimatedCreditsConsumed": 1,
+  "multimodalPricingApplied": false
+ },
+ "extend_est": {
+  "run_id": null,
+  "dataset_id": null,
+  "estimated_minutes": 12.0,
+  "estimated_credits_consumed": 1.0,
+  "estimate": true,
+  "multimodal_pricing_applied": false,
+  "credit_multiplier": null,
+  "estimatedMinutes": 12,
+  "estimatedCreditsConsumed": 1,
+  "multimodalPricingApplied": false
+ }
+}

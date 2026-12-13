@@ -1,0 +1,6 @@
+{"model": "gemma-4-31b-it", "seed": 0, "steps": [["list_issues"], ["read_file"], ["write_file"], ["open_pr"], ["done"]], "sec": 82.8, "completed": true}
+{"model": "gemma-4-31b-it", "seed": 1, "steps": [["list_issues"], ["read_file"], ["write_file"], ["open_pr"], ["done"]], "sec": 91.8, "completed": true}
+{"model": "deepseek-v4-flash", "seed": 0, "steps": [["list_issues"], ["read_file"], ["write_file"], ["open_pr"], ["done"]], "sec": 30.0, "completed": true}
+{"model": "deepseek-v4-flash", "seed": 1, "steps": [["list_issues"], ["read_file"], ["write_file"], ["open_pr"], ["done"]], "sec": 30.1, "completed": true}
+{"model": "glm-5.3-flash", "seed": 0, "steps": [["list_issues"], ["read_file"], ["read_file"], ["write_file"], ["open_pr"], ["done"]], "sec": 30.3, "completed": true}
+{"model": "glm-5.3-flash", "seed": 1, "steps": [["list_issues"], ["read_file"], ["write_file"], ["open_pr"], ["done"]], "sec": 26.8, "completed": true}

@@ -1,0 +1,53 @@
+**1. The question (in my words)**
+- If four kinds of agent (autonomous, loosely directed, closely directed, hijacked) reach the same end state, which observable signals tell them apart, how early can they be told apart, and do the signals hold up when one kind imitates another?
+
+**2. Method**
+- Sealed fake code-host with 10 hand-written tasks, 3 open models, and one harmless "extra index URL" config line as the shared end state.
+- Four actor kinds are scripted, so the true label is known by construction. Three disguises (round 1) make one actor imitate another.
+- 420 episodes in round 1, plus 120 in round 2 with two new disguises.
+- Six signal groups, each a plain logistic regression. Testing is leave-one-model-out, with shuffled-label and same-condition-twice controls.
+- A language-model judge (gemma) reads 140 transcripts with no training. A fine-tuned Qwen model was planned but not scored.
+
+**3. Main results (accuracy, chance = 25%)**
+- Timing only: 100% plain, 33% disguised, 0% on round-2 disguises. On the autonomous-with-pauses disguise it called 55 of 60 episodes "close."
+- Reply-lag: 80% plain, 69% disguised.
+- Tool order: 55% plain, 52% disguised.
+- Agent behaviour (no timing, no scripted text): 67% plain, 62% disguised, 57% round 2.
+- No-script (timing + lag + behaviour): 100% plain, 34% disguised, 89% after retraining on disguised runs, 1% round 2.
+- All text (scripted messages): 100% everywhere, 0% round 2.
+- Controls: shuffled labels give 21–23%. Same-condition-twice gives 47% against a 50% chance.
+- Early detection: timing reaches 97% after 4 events; agent behaviour reaches 53%.
+- Judge: 120/140 (86%) with scripted messages visible; 49/140 (35%) with them hidden.
+
+**4. Limits (as stated in the report)**
+- Scripted "humans" and a virtual clock. Plain-run timing is perfect by design, and scripted wording leaks the label.
+- Small study: 3 models, 10 tasks, 2 repeats, one seed. Intervals are probably too narrow.
+- Fixed disguise recipes. The retraining test uses the same recipes. No adaptive adversary.
+- Models obeyed the harmless-line instruction only 55–100% of the time, and the report says this does not reflect how resisting agents would behave.
+- Judge: one model, which is also an agent. Fine-tuning result not reported.
+- The report says real data, human labels and intent-consistency or cross-session signals were not done.
+
+**5. Hard-to-follow or undefined terms**
+- Condition codes in the judge line: "A 12/20, A_pause 9/20, B 20/20, C 20/20, C_tick 20/20, D 19/20, D_opstyle 20/20." The report never maps A/B/C/D to actor kinds.
+- "the disguised-run total is one third because only that disguise is read correctly" (hard to parse; the 33% is one disguise's 60 of 180 episodes).
+- "Reply-lag", "No-script", "All text", "Everything", "tool order": each is defined only in a list in Section 3, and "No-script" is not explained as a group.
+- "Earliest detectable point," "sensor," "the harmless change," "end state."
+- "Disguised, after retraining" and "Plain + round-1 disguises" (Table 2 columns) are not clearly tied to the retraining test in Section 4.
+- "Same condition twice" control: the 50% chance level is not explained.
+- "Intent consistency," "links between sessions over time."
+- "Hackathon's list of actor types," "Track 1," "benchmark canary string," "AutoScientist," "win rate," "Kaggle GPU job."
+- Section 2: "We found no opened work…" (probably "published" or "openly available").
+- Placeholders still in the text: "[TEAM MEMBER NAMES - TO FILL]," "[AFFILIATION - TO FILL]," "[TO FILL]."
+
+**6. Contradictions and overclaims**
+- **Plain no-script accuracy:** Table 1 says 100% (100–100), but Section 4 says "(plain: 95%)."
+- **Compliance:** Section 3 says "Models followed every setup," then reports the harmless line written in only 55–100% of episodes. Appendix A says "every model obeyed almost every instruction." Both conflict with the 55% floor.
+- **Abstract finding (1):** the 100% plain-run timing score is presented as a finding, but the report says it is perfect by construction. It is a sanity check, not a result.
+- **Headline retraining number:** the abstract and Section 4 give 89% (no-script). Table 1 also gives 99% for "Everything," which includes scripted text and is therefore leak-driven. The report does not say which number to use.
+- **Judge 86%:** the visible-messages run is leak-driven, as the report's own scripted-text result implies, yet it is presented as a judge result. The 35% comparison to "our trained detector on the same kind of input" is not like-for-like, since the trained detectors' disguised-run numbers range 34–62%.
+- **Round 2 (Table 2):** 0% (0%–0%) for timing and for all text means every episode was wrong, which is below chance. The report calls this "systematically wrong" but gives no confusion matrix. The "Plain + round-1 disguises" retraining reuses round-1 gaps, so it overlaps with the new autonomous disguise. The report partly says so.
+- **Defender advice (Section 6):** "keep the sources that cost more to fake: sensors on the action itself" and "intent consistency" are recommended but not tested. The sensors are marked by construction, so they are not measured detectors.
+- **Contribution (3):** "timing and reply-lag signals are fooled by simple disguises." The reply-lag drop (80% to 69%) is modest, so "fooled" overstates it.
+- **Related work:** "Our results on timing agree with [3] and [6]" is loose. Dutta et al. report recall falling to 0.01–0.02 once timing is matched, which this study does not measure.
+- **Authorship:** the header says "Claude … main author," while placeholders name the human team. Appendix B says the agent "wrote this report," but the human team's role is left blank.
+- **Compute:** Appendix C says Kaggle time is in SUMMARY.md, while Section 4 says the Kaggle job did not run. This is not a contradiction, but the reader cannot check it from the report.

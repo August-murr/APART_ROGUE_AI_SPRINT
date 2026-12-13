@@ -1,0 +1,21 @@
+{
+ "first_bold_label_vs_original": {
+  "human->human": 44,
+  "mechanical->mechanical": 9,
+  "human->mechanical": 30,
+  "human->None": 13,
+  "mechanical->human": 1,
+  "mechanical->None": 3
+ },
+ "rows": 100,
+ "with_enhanced_completion": 100,
+ "orig_label_counts": {
+  "human": 87,
+  "mechanical": 13
+ },
+ "label_word_matches_original (whole completion; ambiguous if both words)": 2,
+ "label_word_in_first_80_chars_matches": 38,
+ "mean_len_orig": 5.65,
+ "mean_len_enh": 1095.91,
+ "prompt_changed": 0
+}

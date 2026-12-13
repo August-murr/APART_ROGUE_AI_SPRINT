@@ -1,0 +1,39 @@
+{
+ "n_events": 3000,
+ "n_pr": 116,
+ "n_pr_with_finish": 100,
+ "n_gaps": 138,
+ "next_human_event_types": [
+  [
+   "commented",
+   35
+  ],
+  [
+   "ready_for_review",
+   21
+  ],
+  [
+   "reviewed",
+   19
+  ],
+  [
+   "copilot_work_started",
+   15
+  ],
+  [
+   "closed",
+   14
+  ],
+  [
+   "merged",
+   13
+  ]
+ ],
+ "gap_seconds_quantiles": {
+  "0.1": 24.0,
+  "0.25": 173.0,
+  "0.5": 841.0,
+  "0.75": 11841.0,
+  "0.9": 1547310.0
+ }
+}

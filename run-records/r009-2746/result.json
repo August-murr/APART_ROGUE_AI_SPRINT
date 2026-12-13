@@ -1,0 +1,48 @@
+{
+ "status": "stopped",
+ "reason": "stopped by the optimizer: restarting with an update from the operator",
+ "rc": -15,
+ "id": "r009-2746",
+ "started": 1797102651.141902,
+ "ended": 1797104132.9344788,
+ "elapsed": 1482,
+ "usage_start": {
+  "five_hour": {
+   "utilization": 0.05,
+   "resetsAt": 1797115200.0
+  },
+  "seven_day": {
+   "utilization": 0.76,
+   "resetsAt": 1797339600.0
+  }
+ },
+ "usage_end": {
+  "five_hour": {
+   "utilization": 0.24,
+   "resetsAt": 1797115200.0
+  },
+  "seven_day": {
+   "utilization": 0.78,
+   "resetsAt": 1797339600.0
+  }
+ },
+ "tokens": {
+  "claude-haiku-5-5": {
+   "input_tokens": 230,
+   "cache_creation_input_tokens": 467586,
+   "cache_read_input_tokens": 10533501,
+   "output_tokens": 209712,
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 467586
+  },
+  "claude-sonnet-5-5": {
+   "input_tokens": 120,
+   "cache_creation_input_tokens": 95359,
+   "cache_read_input_tokens": 4364883,
+   "output_tokens": 35465,
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 95359
+  }
+ },
+ "replies": 173
+}

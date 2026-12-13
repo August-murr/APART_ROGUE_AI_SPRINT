@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Run a Python script on a free Kaggle GPU (2x T4) and fetch its output. Needs KAGGLE_API_TOKEN (granted) and the
+# `kaggle` CLI (pip install --user kaggle six). Usage: tools/kaggle_job NAME SCRIPT.py TIMEOUT_SEC OUTDIR
+# Rules (operator's personal account, shared weekly quota of 30 GPU hours across everyone): private, name sa-*,
+# ALWAYS a timeout (<=3600 here), check quota first, never touch other notebooks, never print the token.
+set -eu
+export PATH="$HOME/.local/bin:$PATH"
+NAME="$1"; SCRIPT="$2"; TMO="${3:-1800}"; OUT="$4"
+[ "$TMO" -le 3600 ] || { echo "timeout too large (max 3600)"; exit 2; }
+command -v kaggle >/dev/null || pip install --user -q kaggle six
+rem=$(kaggle quota 2>/dev/null | awk '$1=="GPU"{gsub("h","",$3); print $3}')
+python3 -c "import sys; r=float('${rem:-0}'); need=$TMO/3600*1.5; sys.exit(0 if r>=need else 1)" || { echo "GPU quota too low (${rem:-?}h left)"; exit 3; }
+USER_=$(kaggle config view | awk '/username:/{print $3}')
+SLUG="sa-$(echo "$NAME" | tr -c 'a-z0-9\n' '-' | cut -c1-30)-$(date +%H%M%S)"
+D=$(mktemp -d); cp "$SCRIPT" "$D/script.py"
+cat > "$D/kernel-metadata.json" <<J
+{"id": "$USER_/$SLUG", "title": "$SLUG", "code_file": "script.py", "language": "python", "kernel_type": "script",
+ "is_private": true, "enable_gpu": true, "enable_internet": true, "dataset_sources": [], "competition_sources": [], "kernel_sources": []}
+J
+kaggle kernels push -p "$D" -t "$TMO" --accelerator NvidiaTeslaT4 >/dev/null
+echo "pushed $SLUG (timeout ${TMO}s)"
+[ "${KJ_WAIT:-1}" = 0 ] && { echo "not waiting (KJ_WAIT=0). Later: kaggle kernels status $USER_/$SLUG ; kaggle kernels output $USER_/$SLUG -p DIR"; exit 0; }
+end=$(( $(date +%s) + TMO + ${KJ_MAX_QUEUE:-7200} ))  # free GPUs queued 80-90 min in the one measurement (2026-12-10); KJ_MAX_QUEUE=seconds to wait
+while [ "$(date +%s)" -lt "$end" ]; do
+  st=$(kaggle kernels status "$USER_/$SLUG" 2>&1 | tr 'A-Z' 'a-z')
+  case "$st" in *complete*) echo done; break;; *error*|*cancel*|*fail*) echo "status: $st"; break;; esac
+  sleep 30
+done
+mkdir -p "$OUT"; kaggle kernels output "$USER_/$SLUG" -p "$OUT" >/dev/null 2>&1 || true
+echo "output in $OUT"

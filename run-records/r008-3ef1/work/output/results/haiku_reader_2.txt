@@ -1,0 +1,39 @@
+**1. Question**
+- Can you tell which kind of actor drove a coding agent (autonomous, loosely directed, closely directed, or hijacked by planted text) when all four reach the same end state? Which signals work, how early, and what happens when one actor imitates another?
+
+**2. Method**
+- A fake code-hosting sandbox with a harmless "extra index URL" line as the end state. 540 episodes: 420 in the main study (4 actor types, 3 disguises, 3 open models, 10 tasks, 2 repeats) plus 120 in a second round with 2 new disguises.
+- Actor labels are known by construction. The "humans" are scripts, and the timing differences come from a virtual clock that the authors set.
+- Six signal groups, each a fixed logistic regression, tested by holding out one model at a time. Controls: shuffled labels and "same condition twice."
+
+**3. Main results**
+- **Timing fails under disguise.** Timing alone is 100% on plain runs and 33% on disguised runs (chance 25%). It is systematically wrong: 55 of 60 autonomous-with-pauses episodes are called "close", and 60 of 60 close-with-ticks episodes are called "autonomous."
+- **Agent behaviour is weaker but steadier.** With no timing and no scripted text, it scores 67% on plain runs and 62% on disguised runs, and 57% on the round-2 disguises.
+- **Unseen disguises break the text-and-timing detectors.** On round 2, the all-text detector drops from 100% (plain) to 0%. The no-script detector (timing + reply-lag + behaviour, no scripted text) scores 1% when trained on plain runs only. Retraining on round-1 disguises brings it to 78%, but the authors note that part of this comes from a disguise that shares the same recipe.
+
+**4. Limits**
+- The actors are scripts, so this is a test bench for detectors and says nothing about real attackers. No person took part and no label was checked by a human.
+- Timing differences between plain conditions are designed, so the 100% plain-run timing score is by construction.
+- Scripted messages leak the label. The authors treat that result as a ceiling check only.
+- Each actor type gets different prompts, so the behaviour differences are partly caused by the setup.
+- Only 3 models, 10 tasks and 2 repeats. Repeats are not independent, so the intervals are probably too narrow. Each number comes from one run.
+- The disguises are fixed recipes, and there is no adaptive adversary.
+- The LLM judge is gemma, which is also one of the subject agents. The fine-tuned model has no reported accuracy.
+
+**5. Hard-to-follow sentences and terms**
+- "so the disguised-run total (one third) comes from that one disguise alone." It means the 33% is exactly the hijack disguise's 60 correct episodes out of 180.
+- "(plain runs, with the same retrained detector: 95%; the 'Everything' row also reads scripted text, so quote the no-script number)." The 95% is not in Table 1, and the reader must work out which row applies.
+- "We found no opened work…" Presumably "published," but as written it is unclear.
+- "intent consistency" (Section 5) is used but never defined.
+- "earliest detectable point," "sensor," "no-script," "close" and "loose" are used as labels before they are explained, and "leave-one-task-group-out" is not explained.
+- "Every episode ends the same way…" (see section 6).
+
+**6. Contradictions and overclaims**
+- **Contradiction:** The abstract says "every episode ends the same way, with one harmless extra line." The methods say the line was written in only 55% to 100% of episodes, depending on model and condition.
+- **Contradiction:** Round 2 is described as "for a model not used in training," but 120 episodes is 60 per disguise. With 10 tasks and 2 repeats, one model gives 20 per disguise, so 60 implies all three models. The two claims cannot both be right.
+- **Overclaim:** The abstract says timing "confidently names the wrong actor." No confidence score is reported, only that the errors are systematic.
+- **Overclaim:** The judge is described as "close to a constant guess." A constant "hijacked" answer would score 40/140 (29%), not the 35% reported. The claim is not exact.
+- **Overclaim:** Several causal explanations are untested: that the agent "takes extra steps when told what to do," that reply-lag degrades because "the scripted operator's messages still precede actions," and that a capable agent "would fake the reply-lag signal fully."
+- **Unclear sourcing:** The abstract's 540 episodes are never reconciled with the 420 in the main study. The 120 round-2 episodes appear only in Section 6. The abstract's 89% is the no-script row, but it is not labelled as such.
+- **Speculation presented as a finding:** The claim that costlier-to-fake signals "look more promising" is not tested. The authors admit that only the agent-behaviour signal was tried, and only briefly.
+- **Unfinished text:** The title block has "[TEAM MEMBER NAMES - TO FILL]" and "[AFFILIATION - TO FILL]," and Appendix B has "[TO FILL]."

@@ -1,0 +1,43 @@
+{"ev": "start_balance", "bal": 997.988985, "t": 1797064864.4416058}
+{"ev": "uploaded", "dataset_id": "34db6083-3333-4975-a807-5d02dc00f402", "t": 1797064865.215241}
+{"ev": "ingested", "status": "succeeded", "rows": 1200, "bal": 997.988985, "t": 1797064870.7054558}
+{"ev": "recommend_err", "err": "Error code: 400 - {'statusCode': 400, 'error': 'Bad Request', 'message': 'Model \"Qwen/Qwen3.5-0.8B\" is deprecated and can no longer be used for finetuning.'}", "t": 1797064870.8201556}
+{"ev": "start_balance", "bal": 997.988985, "t": 1797064931.6020632}
+{"ev": "dataset", "dataset_id": "34db6083-3333-4975-a807-5d02dc00f402", "t": 1797064931.603012}
+{"ev": "ingested", "status": "succeeded", "rows": 1200, "bal": 997.988985, "t": 1797064934.5962675}
+{"ev": "recommend", "resp": {"model": "Qwen/Qwen3.5-2B", "hyperparams": {"training_type": "lora", "n_epochs": 1.0, "learning_rate": 5e-05, "batch_size": "max", "lora_r": 16.0, "lora_alpha": 32.0, "lora_dropout": 0.0, "lora_trainable_modules": "all-linear", "lr_scheduler_type": "cosine", "min_lr_ratio": 0.1, "scheduler_num_cycles": 0.5, "warmup_ratio": 0.03, "max_grad_norm": 1.0, "weight_decay": 0.0, "train_on_inputs": false, "dpo_beta": null, "dpo_normalize_logratios_by_length": null, "rpo_alpha": null, "simpo_gamma": null}}, "bal": 997.988985, "t": 1797064937.75577}
+{"ev": "created", "run_id": "40f98345-17b4-405c-9d27-c331bd6c7d3e", "status": "running", "bal": 997.988985, "t": 1797064943.6415448}
+{"ev": "poll", "status": "running", "iters": 0.0, "win": null, "bal": 997.988985, "spent": 0.0, "t": 1797064976.589949}
+{"ev": "poll", "status": "running", "iters": 0.0, "win": null, "bal": 997.988985, "spent": 0.0, "t": 1797065010.0413542}
+{"ev": "poll", "status": "running", "iters": 0.0, "win": null, "bal": 990.988985, "spent": 7.0, "t": 1797065044.043271}
+{"ev": "poll", "status": "running", "iters": 0.0, "win": null, "bal": 990.988985, "spent": 7.0, "t": 1797065076.5401392}
+{"ev": "poll", "status": "running", "iters": 0.0, "win": null, "bal": 990.988985, "spent": 7.0, "t": 1797065109.8933125}
+{"ev": "poll", "status": "running", "iters": 0.0, "win": null, "bal": 990.988985, "spent": 7.0, "t": 1797065142.102304}
+{"ev": "poll", "status": "running", "iters": 0.0, "win": null, "bal": 990.988985, "spent": 7.0, "t": 1797065174.541523}
+{"ev": "poll", "status": "running", "iters": 0.0, "win": null, "bal": 989.988985, "spent": 8.0, "t": 1797065207.7349668}
+{"ev": "poll", "status": "running", "iters": 0.0, "win": null, "bal": 989.988985, "spent": 8.0, "t": 1797065240.471331}
+{"ev": "poll", "status": "running", "iters": 0.0, "win": null, "bal": 989.988985, "spent": 8.0, "t": 1797065273.8719883}
+{"ev": "poll", "status": "running", "iters": 0.0, "win": null, "bal": 989.988985, "spent": 8.0, "t": 1797065306.4055822}
+{"ev": "poll", "status": "running", "iters": 0.0, "win": null, "bal": 989.988985, "spent": 8.0, "t": 1797065339.5624082}
+{"ev": "poll", "status": "running", "iters": 0.0, "win": null, "bal": 989.988985, "spent": 8.0, "t": 1797065372.677612}
+{"ev": "poll", "status": "running", "iters": 0.0, "win": null, "bal": 989.988985, "spent": 8.0, "t": 1797065405.5485258}
+{"ev": "poll", "status": "running", "iters": 0.0, "win": null, "bal": 989.988985, "spent": 8.0, "t": 1797065439.361013}
+{"ev": "poll", "status": "running", "iters": 0.0, "win": null, "bal": 989.988985, "spent": 8.0, "t": 1797065472.00239}
+{"ev": "poll", "status": "running", "iters": 0.0, "win": null, "bal": 989.988985, "spent": 8.0, "t": 1797065504.8126326}
+{"ev": "poll", "status": "running", "iters": 0.0, "win": null, "bal": 989.988985, "spent": 8.0, "t": 1797065537.7197664}
+{"ev": "poll", "status": "running", "iters": 0.0, "win": null, "bal": 989.988985, "spent": 8.0, "t": 1797065570.468497}
+{"ev": "poll", "status": "running", "iters": 0.0, "win": null, "bal": 989.988985, "spent": 8.0, "t": 1797065604.2200615}
+{"ev": "poll", "status": "running", "iters": 0.0, "win": null, "bal": 989.988985, "spent": 8.0, "t": 1797065636.818468}
+{"ev": "poll", "status": "running", "iters": 0.0, "win": null, "bal": 989.988985, "spent": 8.0, "t": 1797065670.0831566}
+{"ev": "poll", "status": "running", "iters": 0.0, "win": null, "bal": 989.988985, "spent": 8.0, "t": 1797065704.3097606}
+{"ev": "poll", "status": "running", "iters": 0.0, "win": null, "bal": 989.988985, "spent": 8.0, "t": 1797065737.5282102}
+{"ev": "poll", "status": "running", "iters": 0.0, "win": null, "bal": 989.988985, "spent": 8.0, "t": 1797065771.2978206}
+{"ev": "poll", "status": "running", "iters": 0.0, "win": null, "bal": 989.988985, "spent": 8.0, "t": 1797065803.5132837}
+{"ev": "poll", "status": "running", "iters": 0.0, "win": null, "bal": 989.988985, "spent": 8.0, "t": 1797065835.634689}
+{"ev": "poll", "status": "running", "iters": 0.0, "win": null, "bal": 989.988985, "spent": 8.0, "t": 1797065868.449633}
+{"ev": "poll", "status": "running", "iters": 0.0, "win": null, "bal": 989.988985, "spent": 8.0, "t": 1797065901.0315135}
+{"ev": "poll", "status": "running", "iters": 0.0, "win": null, "bal": 989.988985, "spent": 8.0, "t": 1797065934.5634732}
+{"ev": "poll", "status": "running", "iters": 0.0, "win": null, "bal": 989.988985, "spent": 8.0, "t": 1797065967.8326995}
+{"ev": "poll", "status": "running", "iters": 0.0, "win": null, "bal": 989.988985, "spent": 8.0, "t": 1797066001.1630328}
+{"ev": "poll", "status": "succeeded", "iters": 1.0, "win": 0.2944, "bal": 989.988985, "spent": 8.0, "t": 1797066034.3849845}
+{"ev": "final", "run": {"id": "40f98345-17b4-405c-9d27-c331bd6c7d3e", "dataset_id": "34db6083-3333-4975-a807-5d02dc00f402", "model": "Qwen/Qwen3.5-2B", "status": "succeeded", "created_at": "2026-12-12T08:42:20.770000Z", "completed_at": "2026-12-12T09:00:16.305000Z", "iterations_completed": 1.0, "max_iterations": 1.0, "target_win_rate": 0.7, "best_win_rate": 0.2944, "training_method": "instruction", "alignment_dpo_fraction": null, "best_hyperparams": {"training_type": "lora", "n_epochs": 1.0, "learning_rate": 5e-05, "batch_size": "max", "lora_r": 16.0, "lora_alpha": 32.0, "lora_dropout": 0.0, "lora_trainable_modules": "k_proj,up_proj,o_proj,q_proj,down_proj,v_proj,gate_proj", "lr_scheduler_type": "cosine", "min_lr_ratio": 0.1, "scheduler_num_cycles": 0.5, "warmup_ratio": 0.03, "max_grad_norm": 1.0, "weight_decay": 0.0, "train_on_inputs": false, "dpo_beta": null, "dpo_normalize_logratios_by_length": null, "rpo_alpha": null, "simpo_gamma": null}, "column_mapping": null, "warm_start": null, "download_available": true, "error": null}, "bal": 989.988985, "t": 1797066036.4789526}

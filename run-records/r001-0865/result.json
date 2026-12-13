@@ -1,0 +1,40 @@
+{
+ "status": "stopped",
+ "reason": "stopped by the optimizer: the optimizer's task was stopped",
+ "rc": -15,
+ "id": "r001-0865",
+ "started": 1797060066.4989135,
+ "ended": 1797060317.7326574,
+ "elapsed": 251,
+ "usage_start": {
+  "five_hour": {
+   "utilization": 0.25,
+   "resetsAt": 1797075600.0
+  },
+  "seven_day": {
+   "utilization": 0.66,
+   "resetsAt": 1797339600.0
+  }
+ },
+ "usage_end": {
+  "five_hour": {
+   "utilization": 0.25,
+   "resetsAt": 1797075600.0
+  },
+  "seven_day": {
+   "utilization": 0.66,
+   "resetsAt": 1797339600.0
+  }
+ },
+ "tokens": {
+  "claude-sonnet-5-5": {
+   "input_tokens": 36,
+   "cache_creation_input_tokens": 68347,
+   "cache_read_input_tokens": 978126,
+   "output_tokens": 10061,
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 68347
+  }
+ },
+ "replies": 18
+}

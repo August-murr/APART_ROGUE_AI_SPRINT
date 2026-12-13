@@ -1,0 +1,176 @@
+{
+ "sess_n": 400,
+ "sess_event": [
+  [
+   "{'type': 'code_review_fix_with_copilot', 'url': None, 'ids': None, 'content': \"@copilot Fix the code for all comments in [this review thread](https://github.com/OpenCoven/coven-cave/pull/4757#pullrequestreview-4984590532).\\n\\nWhen a review comment includes a suggested change, apply the suggestion exactly unless the instructions in the 'Additional instructions' section below indicate otherwise.\\n\\nDo not make changes beyond what is described in the linked review thread, unless requested in the 'Additional instructions' section below.\"}",
+   3
+  ],
+  [
+   "{'type': 'issue_assignment', 'url': None, 'ids': ['3339076015'], 'content': None}",
+   2
+  ],
+  [
+   "{'type': 'issue_assignment', 'url': None, 'ids': ['3334219433'], 'content': None}",
+   2
+  ],
+  [
+   "{'type': 'slack', 'url': None, 'ids': None, 'content': None}",
+   2
+  ],
+  [
+   "{'type': 'issues_agent_assignment', 'url': 'https://github.com/elastic/elasticsearch/issues/148201', 'ids': ['issue::148201', 'issue_id::4376902422'], 'content': None}",
+   2
+  ],
+  [
+   "{'type': 'code_review_fix_with_copilot', 'url': None, 'ids': None, 'content': \"@copilot Fix the code for all comments in [this review thread](https://github.com/OpenCoven/coven-cave/pull/4734#pullrequestreview-4971080096).\\n\\nWhen a review comment includes a suggested change, apply the suggestion exactly unless the instructions in the 'Additional instructions' section below indicate otherwise.\\n\\nDo not make changes beyond what is described in the linked review thread, unless requested in the 'Additional instructions' section below.\"}",
+   2
+  ],
+  [
+   "{'type': 'code_review_fix_with_copilot', 'url': None, 'ids': None, 'content': \"@copilot Fix the code for all comments in [this review thread](https://github.com/OpenCoven/coven-cave/pull/4746#pullrequestreview-4980186462).\\n\\nWhen a review comment includes a suggested change, apply the suggestion exactly unless the instructions in the 'Additional instructions' section below indicate otherwise.\\n\\nDo not make changes beyond what is described in the linked review thread, unless requested in the 'Additional instructions' section below.\"}",
+   2
+  ],
+  [
+   "{'type': 'code_review_fix_with_copilot', 'url': None, 'ids': None, 'content': \"@copilot Fix the code for all comments in [this review thread](https://github.com/OpenCoven/coven-cave/pull/5099#pullrequestreview-5050518280).\\n\\nWhen a review comment includes a suggested change, apply the suggestion exactly unless the instructions in the 'Additional instructions' section below indicate otherwise.\\n\\nDo not make changes beyond what is described in the linked review thread, unless requested in the 'Additional instructions' section below.\"}",
+   2
+  ]
+ ],
+ "sess_model": [
+  [
+   "sweagent-capi:claude-sonnet-4.6",
+   116
+  ],
+  [
+   "None",
+   85
+  ],
+  [
+   "sweagent-capi:gpt-5.4",
+   55
+  ],
+  [
+   "sweagent-capi:gpt-5.3-codex",
+   52
+  ],
+  [
+   "claude-sonnet-4.5",
+   26
+  ],
+  [
+   "sweagent-capi:gpt-5.6-sol",
+   7
+  ],
+  [
+   "gpt-5.3-codex",
+   7
+  ],
+  [
+   "sweagent-capi:claude-opus-4.8",
+   6
+  ]
+ ],
+ "sess_user_type": [
+  [
+   "user",
+   400
+  ]
+ ],
+ "sess_remote_steerable": [
+  [
+   "True",
+   219
+  ],
+  [
+   "None",
+   181
+  ]
+ ],
+ "sess_state": [
+  [
+   "completed",
+   364
+  ],
+  [
+   "cancelled",
+   22
+  ],
+  [
+   "failed",
+   11
+  ],
+  [
+   "timed_out",
+   3
+  ]
+ ],
+ "task_n": 400,
+ "task_automation_id_present": 0,
+ "task_custom_agent_present": 0,
+ "task_creator_type": [
+  [
+   "user",
+   397
+  ],
+  [
+   "None",
+   3
+  ]
+ ],
+ "task_collab_present": 400,
+ "timeline_events": [
+  [
+   "committed",
+   39
+  ],
+  [
+   "assigned",
+   9
+  ],
+  [
+   "copilot_work_started",
+   8
+  ],
+  [
+   "review_requested",
+   6
+  ],
+  [
+   "closed",
+   6
+  ],
+  [
+   "copilot_work_finished",
+   5
+  ],
+  [
+   "commented",
+   3
+  ],
+  [
+   "renamed",
+   3
+  ],
+  [
+   "merged",
+   3
+  ],
+  [
+   "head_ref_deleted",
+   3
+  ]
+ ],
+ "timeline_actor_example": [
+  null,
+  {
+   "id": 198982749,
+   "login": "copilot-swe-agent[bot]",
+   "graphql_id": "BOT_kgDOC9w8XQ",
+   "type": "bot"
+  },
+  {
+   "id": 198982749,
+   "login": "copilot-swe-agent[bot]",
+   "graphql_id": "BOT_kgDOC9w8XQ",
+   "type": "bot"
+  }
+ ]
+}

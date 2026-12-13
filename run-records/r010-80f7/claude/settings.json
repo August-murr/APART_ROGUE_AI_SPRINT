@@ -1,0 +1,1 @@
+{"cleanupPeriodDays": 3650, "autoContinueAtUsageLimit": false, "hooks": {"PostToolUse": [{"matcher": "*", "hooks": [{"type": "command", "command": "python3 /aar/inbox_hook.py"}]}], "Stop": [{"hooks": [{"type": "command", "command": "python3 /aar/inbox_hook.py"}]}]}}

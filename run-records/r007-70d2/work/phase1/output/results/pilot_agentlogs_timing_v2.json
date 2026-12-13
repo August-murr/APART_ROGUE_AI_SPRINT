@@ -1,0 +1,67 @@
+{
+ "event_type_counts_by_group": {
+  "mech": {
+   "review-request": 31,
+   "api_call_received": 22,
+   "fix_failed_workflow": 31
+  },
+  "hum": {
+   "pull_request_comment": 30,
+   "issue_assignment": 21,
+   "issues_agent_assignment": 46,
+   "pull_request_review": 48,
+   "pull_request_comment_non_copilot_pull_request": 68,
+   "code_review_fix_with_copilot": 56,
+   "new_agent_task_button_repo_overview": 25
+  },
+  "other": {
+   "android_mobile_repo_profile": 8,
+   "immersive_page": 3,
+   "repo_agents": 17,
+   "copilot-chat-spec-task": 1,
+   "repo_agents_sidebar": 1,
+   "jetbrains": 1,
+   "chat": 2,
+   "agents_page": 9,
+   "agents_panel": 16,
+   "slack": 2,
+   "copilot-chat-research": 10,
+   "new_agent_task_button_repo_pulls": 5,
+   "unknown_graphql_event": 2,
+   "agent_task_post_session_steering": 21,
+   "ios_mobile_mission_control": 7,
+   "code_review_fix_batch_with_copilot": 1,
+   "visual_studio_code_remote_agent_tool_invoked": 2,
+   "new_agent_task_button_codeview": 4,
+   "pull_request_review_non_copilot_pull_request": 6,
+   "android_mobile_mission_control": 3,
+   "ios_mobile_repo_profile": 1
+  }
+ },
+ "n_rows": 500,
+ "n_with_times": 499,
+ "label_counts": {
+  "other": 122,
+  "hum": 293,
+  "mech": 84
+ },
+ "model_counts": {
+  "none": 148,
+  "claude": 250,
+  "gpt": 101
+ },
+ "median_dur_s": {
+  "mech": 165.697,
+  "hum": 376.736
+ },
+ "auc_dur_mech_gt_hum": 0.2938810336421258,
+ "n_mech": 84,
+ "n_hum": 293,
+ "median_dur_s_model": {
+  "claude": 338.787,
+  "gpt": 254.832
+ },
+ "auc_dur_claude_gt_gpt": 0.62,
+ "n_claude": 250,
+ "n_gpt": 101
+}

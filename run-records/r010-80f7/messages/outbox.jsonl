@@ -1,0 +1,4 @@
+{"at": 1797104329.9037793, "kind": "say", "text": "Session 4: re-downloading the two adapters and building notes/gpu_job_ready/ (Modal scoring job). Report is already complete without GPU."}
+{"at": 1797104359.1755977, "kind": "say", "text": "notes/gpu_job_ready/ is ready (run.py, job.json, adapters, test CSV, 85 MB). Parsed only; not run on a GPU. Waiting for your go. Report is complete without it."}
+{"at": 1797104933.7780235, "kind": "say", "text": "Received. GPU skipped; finalizing without fine-tuned-model scores and leaving partial result out; checking consistency, then output/DONE."}
+{"at": 1797104944.6882904, "kind": "say", "text": "Done: output/DONE created. Report rebuilt; fine-tuned-model scoring is stated as not obtained, partial result left out."}

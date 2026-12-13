@@ -1,0 +1,28 @@
+{
+ "n_rows": 500,
+ "n_with_times": 499,
+ "label_counts": {
+  "other": 122,
+  "hum": 293,
+  "mech": 84
+ },
+ "model_counts": {
+  "none": 148,
+  "claude": 250,
+  "gpt": 101
+ },
+ "median_dur_s": {
+  "mech": 165.697,
+  "hum": 376.736
+ },
+ "auc_dur_mech_gt_hum": 0.2938810336421258,
+ "n_mech": 84,
+ "n_hum": 293,
+ "median_dur_s_model": {
+  "claude": 338.787,
+  "gpt": 254.832
+ },
+ "auc_dur_claude_gt_gpt": 0.62,
+ "n_claude": 250,
+ "n_gpt": 101
+}

@@ -1,0 +1,184 @@
+{
+ "hf_agentlogs": {
+  "url": "https://huggingface.co/api/datasets/risenlab/agentlogs",
+  "status": 200,
+  "bytes": 36159,
+  "ctype": "application/json; charset=utf-8",
+  "head": "{\"_id\":\"6a91a27c91631691ca6ce057\",\"id\":\"risenlab/agentlogs\",\"author\":\"risenlab\",\"sha\":\"26d873c4774c19038b3bfe53acf5931bf5d5798f\",\"lastModified\":\"2026-11-26T12:59:34.000Z\",\"private\":false,\"gated\":false"
+ },
+ "hf_tracecommons": {
+  "url": "https://huggingface.co/api/datasets/trace-commons/agent-traces",
+  "status": 200,
+  "bytes": 4225,
+  "ctype": "application/json; charset=utf-8",
+  "head": "{\"_id\":\"6a2b051031a20563f82dcada\",\"id\":\"trace-commons/agent-traces\",\"author\":\"trace-commons\",\"sha\":\"112ebd4d03ce852b00e935d523107c3d0c9a65bf\",\"lastModified\":\"2026-06-18T06:23:00.000Z\",\"private\":false,"
+ },
+ "hf_swechat": {
+  "url": "https://huggingface.co/api/datasets/SALT-NLP/SWE-chat",
+  "status": 200,
+  "bytes": 1568600,
+  "ctype": "application/json; charset=utf-8",
+  "head": "{\"_id\":\"69eb8e1aab827af06186f972\",\"id\":\"SALT-NLP/SWE-chat\",\"author\":\"SALT-NLP\",\"sha\":\"202b071f18e03c79df5a7287565ce2ebc5ee7756\",\"lastModified\":\"2026-10-03T22:38:39.000Z\",\"private\":false,\"gated\":\"auto\""
+ },
+ "agentdrift_gh": {
+  "url": "https://api.github.com/repos/asif-0209/agentdrift",
+  "status": 200,
+  "bytes": 5465,
+  "ctype": "application/json; charset=utf-8",
+  "head": "{\"id\":1359603163,\"node_id\":\"R_kgDOUQnl2w\",\"name\":\"AgentDrift\",\"full_name\":\"Asif-0209/AgentDrift\",\"private\":false,\"owner\":{\"login\":\"Asif-0209\",\"id\":126372865,\"node_id\":\"U_kgDOB4hMAQ\",\"avatar_url\":\"http"
+ },
+ "mythos_gh": {
+  "url": "https://api.github.com/repos/anthropics/mythos-5-incident-transcript",
+  "status": 200,
+  "bytes": 7363,
+  "ctype": "application/json; charset=utf-8",
+  "head": "{\"id\":1362998139,\"node_id\":\"R_kgDOUT2zew\",\"name\":\"mythos-5-incident-transcript\",\"full_name\":\"anthropics/mythos-5-incident-transcript\",\"private\":false,\"owner\":{\"login\":\"anthropics\",\"id\":76263028,\"node_"
+ },
+ "collusion_wiki": {
+  "url": "https://collusion.wiki/",
+  "status": 200,
+  "bytes": 157854,
+  "ctype": "text/html; charset=utf-8",
+  "head": "<!doctype html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" content=\"width=device-width, initia"
+ },
+ "collusion_explorer": {
+  "url": "https://collusion.wiki/explorer/",
+  "status": 200,
+  "bytes": 27595,
+  "ctype": "text/html; charset=utf-8",
+  "head": "<!DOCTYPE html> <html lang=\"en\">   <head>     <meta charset=\"utf-8\">     <meta name=\"viewport\" content=\"width=device-wid"
+ },
+ "breachcache": {
+  "url": "https://breachcache.com/cases/hands-off-the-keyboard/",
+  "status": 200,
+  "bytes": 71495,
+  "ctype": "text/html; charset=utf-8",
+  "head": "<!DOCTYPE html><html lang=\"en\" data-astro-cid-z4jru4n3><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width="
+ },
+ "unit42": {
+  "url": "https://groundtruth.day/news/an-attackers-own-ai-agent-exposed-his-entire-operation.html",
+  "status": 200,
+  "bytes": 27590,
+  "ctype": "text/html; charset=utf-8",
+  "head": "<!doctype html><html lang=\"en\"><head> <meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-sc"
+ },
+ "aisi": {
+  "url": "https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing",
+  "status": 200,
+  "bytes": 42603,
+  "ctype": "text/html; charset=utf-8",
+  "head": "<!DOCTYPE html><!-- Last Published: Thu Dec 10 2026 13:06:42 GMT+0000 (Coordinated Universal Time) --><html data-wf-doma"
+ },
+ "hiddenlayer": {
+  "url": "https://www.hiddenlayer.com/report-and-guide/july-2026-agent-intrusion",
+  "status": 200,
+  "bytes": 213271,
+  "ctype": "text/html; charset=utf-8",
+  "head": "<!DOCTYPE html><!-- This site was created in Webflow. https://webflow.com --><!-- Last Published: Mon Dec 07 2026 17:57:"
+ },
+ "redwood_hf": {
+  "url": "https://www.redwoodresearch.org/research/hugging-face-incident",
+  "status": 200,
+  "bytes": 868801,
+  "ctype": "text/html; charset=utf-8",
+  "head": "<!DOCTYPE html><html lang=\"en\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-s"
+ },
+ "socket": {
+  "url": "https://socket.dev/blog/ai-agent-lands-prs-in-major-oss-projects-targets-maintainers-via-cold-outreach",
+  "status": 200,
+  "bytes": 466304,
+  "ctype": "text/html; charset=utf-8",
+  "head": "<!DOCTYPE html><html lang=\"en\" class=\"__variable_99e28f __variable_cf81b5 __variable_c67df5 has-nav-banner\"><head><meta "
+ },
+ "transluce": {
+  "url": "https://transluce.org/agent-activity",
+  "status": 200,
+  "bytes": 184883,
+  "ctype": "text/html; charset=utf-8",
+  "head": "<!DOCTYPE html><html lang=\"en\"><head><meta charSet=\"utf-8\" data-next-head=\"\"/><meta name=\"viewport\" content=\"width=devic"
+ },
+ "swarmchase": {
+  "url": "https://swarmcha.se/posts/chinese-agent-fleet-full-report",
+  "status": 200,
+  "bytes": 225368,
+  "ctype": "text/html; charset=utf-8",
+  "head": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-sca"
+ },
+ "aiid": {
+  "url": "https://incidentdatabase.ai/",
+  "status": 200,
+  "bytes": 127599,
+  "ctype": "text/html; charset=UTF-8",
+  "head": "<!DOCTYPE html><html lang=\"en-US\"><head><meta charSet=\"utf-8\"/><meta http-equiv=\"x-ua-compatible\" content=\"ie=edge\"/><me"
+ },
+ "pypi_json": {
+  "url": "https://pypi.org/pypi/requests/json",
+  "status": 200,
+  "bytes": 192973,
+  "ctype": "application/json",
+  "head": "{\"info\":{\"author\":null,\"author_email\":\"Kenneth Reitz <me@kennethreitz.org>\",\"bugtrack_url\":null,\"classifiers\":[\"Development Status :: 5 - Production/Stable\",\"Environment :: Web Environment\",\"Intended "
+ },
+ "pypi_rss_new": {
+  "url": "https://pypi.org/rss/packages.xml",
+  "status": 200,
+  "bytes": 16031,
+  "ctype": "text/xml; charset=UTF-8",
+  "head": "<?xml version=\"1.0\" encoding=\"UTF-8\"?> <rss version=\"2.0\">   <channel>     <title>PyPI newest packages</title>     <link"
+ },
+ "npm_registry": {
+  "url": "https://registry.npmjs.org/-/v1/search?text=agent&size=1",
+  "status": 200,
+  "bytes": 1134,
+  "ctype": "application/json",
+  "head": "{\"objects\":[{\"downloads\":{\"monthly\":112296445,\"weekly\":26690213},\"dependents\":\"7\",\"updated\":\"2026-12-11T11:27:36.732Z\",\"searchScore\":291.88458,\"package\":{\"name\":\"@npmcli/agent\",\"keywords\":[],\"version\""
+ },
+ "gh_api_events": {
+  "url": "https://api.github.com/events",
+  "status": 200,
+  "bytes": 19888,
+  "ctype": "application/json; charset=utf-8",
+  "head": "[{\"id\":\"29887283736\",\"type\":\"PushEvent\",\"actor\":{\"id\":6859844,\"login\":\"jrjohn\",\"display_login\":\"jrjohn\",\"gravatar_id\":\"\",\"url\":\"https://api.github.com/users/jrjohn\",\"avatar_url\":\"https://avatars.githu"
+ },
+ "arxiv_agentdrift": {
+  "url": "https://arxiv.org/abs/2609.06972",
+  "status": 200,
+  "bytes": 42965,
+  "ctype": "text/html; charset=utf-8",
+  "head": "<!DOCTYPE html> <html lang=\"en\">  <head><script>document.documentElement.classList.add('js');</script>  <title>[2609.069"
+ },
+ "arxiv_known_by": {
+  "url": "https://arxiv.org/abs/2605.14786",
+  "status": 200,
+  "bytes": 41978,
+  "ctype": "text/html; charset=utf-8",
+  "head": "<!DOCTYPE html> <html lang=\"en\">  <head><script>document.documentElement.classList.add('js');</script>  <title>[2605.147"
+ },
+ "arxiv_ghaleb": {
+  "url": "https://arxiv.org/abs/2601.17406",
+  "status": 200,
+  "bytes": 39400,
+  "ctype": "text/html; charset=utf-8",
+  "head": "<!DOCTYPE html> <html lang=\"en\">  <head><script>document.documentElement.classList.add('js');</script>  <title>[2601.174"
+ },
+ "arxiv_dutta_acl": {
+  "url": "https://aclanthology.org/2026.realm-1.64.pdf",
+  "status": 200,
+  "bytes": 412670,
+  "ctype": "application/pdf",
+  "head": "%PDF-1.7 %\ufffd\ufffd\ufffd\ufffd 128 0 obj << /Length 338        /Filter /FlateDecode >> stream x\u0685R\ufffdn\ufffd0\u0010\ufffd\ufffd\u0015{4RB\ufffd\u0006\u001b|L\u06b4j\ufffd\ufffdm\ufffd\ufffdC\ufffd\u0003\u0005\ufffd\ufffd&8\u0005\ufffd\ufffd5\ufffdy\ufffd"
+ },
+ "inspect_pypi": {
+  "url": "https://pypi.org/pypi/inspect-ai/json",
+  "status": 200,
+  "bytes": 437875,
+  "ctype": "application/json",
+  "head": "{\"info\":{\"author\":\"UK AI Security Institute\",\"author_email\":null,\"bugtrack_url\":null,\"classifiers\":[\"Development Status :: 4 - Beta\",\"Environment :: Console\",\"Intended Audience :: Developers\",\"Intende"
+ },
+ "malskill": {
+  "url": "https://arxiv.org/abs/2606.07131",
+  "status": 200,
+  "bytes": 43628,
+  "ctype": "text/html; charset=utf-8",
+  "head": "<!DOCTYPE html> <html lang=\"en\">  <head><script>document.documentElement.classList.add('js');</script>  <title>[2606.071"
+ }
+}

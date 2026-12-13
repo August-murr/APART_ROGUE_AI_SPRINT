@@ -1,0 +1,1 @@
+{"id": "r002-1692", "task": "apart-rogue-ai", "model": "sonnet", "deadline": 1797066754.060525, "minutes": 100.0, "label": "apart-phase1-continued", "reserve": {"five_hour": 0.65, "seven_day": 0.91}, "max_usage_points": 40.0, "created": 1797060754.060525, "grants": ["ADAPTION_API_KEY", "KAGGLE_API_TOKEN", "ONBUZZ_API_KEY", "OPENROUTER_API_KEY"]}

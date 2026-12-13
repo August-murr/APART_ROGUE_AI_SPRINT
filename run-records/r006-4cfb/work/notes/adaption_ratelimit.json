@@ -1,0 +1,22 @@
+{
+ "n_sent": 26,
+ "n200": 25,
+ "first429": {
+  "i": 25,
+  "t": 4.92,
+  "status": 429,
+  "hdr": {
+   "Retry-After": "29",
+   "X-RateLimit-Limit": "25",
+   "X-RateLimit-Remaining": "0",
+   "X-RateLimit-Reset": "1797061560"
+  },
+  "body": "{\"error\":{\"message\":\"Rate limit exceeded for inference requests. Retry after 29 seconds.\",\"type\":\"invalid_request_error\",\"param\":null,\"code\":null}}"
+ },
+ "elapsed": 4.9,
+ "sample_hdr": {
+  "X-RateLimit-Limit": "25",
+  "X-RateLimit-Remaining": "24",
+  "X-RateLimit-Reset": "1797061560"
+ }
+}

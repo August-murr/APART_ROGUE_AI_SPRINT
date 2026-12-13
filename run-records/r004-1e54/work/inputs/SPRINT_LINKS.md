@@ -1,0 +1,83 @@
+# Links on the sprint page (reading list, data, tools)
+
+- Abarian -> https://abarian.com/
+- AO Commons -> https://aocommons.org/
+- White Circle -> https://whitecircle.ai/
+- Redberry Labs -> https://redberrylabs.com/
+- Adaption -> https://adaptionlabs.ai/
+- AI Alignment Foundation -> https://www.aialignmentfoundation.org/
+- onBuzz -> https://onbuzz.loxia.ai/agent-attribution
+- Antitech -> https://theantitech.com/
+- AISI incident -> https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing
+- assumed -> https://www.reuters.com/world/how-texas-student-blew-whistle-rogue-ai-hacking-attempt-2026-08-20/
+- Pangram -> https://www.pangram.com/
+- Fingerprint -> https://fingerprint.com/blog/product-update-ai-assistant-detection/
+- Say Shibboleth -> https://arxiv.org/abs/2611.12386
+- discord.gg/XswWBvugYs -> https://discord.gg/XswWBvugYs
+- "Visibility into AI Agents" -> https://arxiv.org/abs/2401.13138
+- "IDs for AI Systems" -> https://arxiv.org/abs/2406.12137
+- "Intelligent AI Delegation" -> https://arxiv.org/abs/2602.11865
+- AI Incident Database -> https://incidentdatabase.ai/
+- OECD AI Incidents Monitor -> https://oecd.ai/en/incidents
+- findings -> https://transluce.org/agent-activity
+- collusion.wiki -> https://collusion.wiki/
+- message explorer -> https://collusion.wiki/explorer/
+- agent fleet report -> https://swarmcha.se/posts/chinese-agent-fleet-full-report
+- LLM Agent Honeypot -> https://arxiv.org/abs/2410.13919
+- Realistic honeypot evaluations for scheming propensity -> https://arxiv.org/abs/2605.29729
+- LLM agents, scripted bots and humans in live honeypot traffic -> https://doi.org/10.1109/access.2026.3757624
+- public files -> https://web.archive.org/web/20260731053721/https://github.com/ancaferro/myNetwork/pull/3
+- Hugging Face incident -> https://www.redwoodresearch.org/research/hugging-face-incident#core-takeaways-about-this-incident
+- July 2026 agent intrusion -> https://www.hiddenlayer.com/report-and-guide/july-2026-agent-intrusion
+- attack transcripts -> https://breachcache.com/cases/hands-off-the-keyboard/
+- Unit 42 case -> https://groundtruth.day/news/an-attackers-own-ai-agent-exposed-his-entire-operation.html
+- Mythos 5 PyPI transcript -> https://github.com/anthropics/mythos-5-incident-transcript
+- AI agent landing pull requests in major open-source projects -> https://socket.dev/blog/ai-agent-lands-prs-in-major-oss-projects-targets-maintainers-via-cold-outreach
+- "The Rogue Replication Threat Model" -> https://metr.org/blog/2024-11-12-rogue-replication-threat-model/
+- "RepliBench" -> https://arxiv.org/abs/2504.18565
+- "AgentDojo" -> https://arxiv.org/abs/2406.13352
+- "SHADE-Arena" -> https://arxiv.org/abs/2506.15740
+- "OS-Harm" -> https://arxiv.org/abs/2506.14866
+- "Setup Complete, Now You Are Compromised" -> https://arxiv.org/abs/2607.15143
+- "MalSkillBench" -> https://arxiv.org/abs/2606.07131
+- "AgentDrift" -> https://arxiv.org/abs/2609.06972
+- Data -> https://github.com/asif-0209/agentdrift
+- "LLMmap" -> https://arxiv.org/abs/2407.15847
+- "Idiosyncrasies in Large Language Models" -> https://arxiv.org/abs/2502.12150
+- "Who Is Behind the Harness?" -> https://arxiv.org/abs/2609.28559
+- "Fingerprinting AI Coding Agents on GitHub" -> https://arxiv.org/abs/2601.17406
+- "Interpreting Coding Agents Through Their Behavioral Trajectories" -> https://arxiv.org/abs/2611.17440
+- "Known By Their Actions" -> https://arxiv.org/abs/2605.14786
+- "FP-Agent" -> https://arxiv.org/abs/2605.01247
+- Web Bot Auth -> https://developers.cloudflare.com/bots/concepts/bot/verified-bots/web-bot-auth/
+- HTTP Message Signatures (RFC 9421) -> https://datatracker.ietf.org/doc/html/rfc9421
+- "Progress on provable inference for large language models" -> https://www.anthropic.com/research/provable-inference
+- FlashProve code -> https://github.com/anthropics/FlashProve
+- "Whose Agent Are You?" -> https://arxiv.org/abs/2606.20910
+- "Proof-of-Agentness" -> https://arxiv.org/abs/2610.35288
+- "Are LLM Shopping Agents Behaviorally Distinguishable from Human Shoppers?" -> https://aclanthology.org/2026.realm-1.64.pdf
+- "Precise Records, Unstable Meanings" -> https://hermes-labs.ai/research/precise-records-unstable-meanings
+- supplement -> https://doi.org/10.5281/zenodo.21652317
+- Inspect -> https://inspect.aisi.org.uk/
+- inspect_evals -> https://github.com/UKGovernmentBEIS/inspect_evals
+- Docent -> https://transluce.org/docent
+- Trace Commons agent traces -> https://huggingface.co/datasets/trace-commons/agent-traces
+- AgentLogs -> https://huggingface.co/datasets/risenlab/agentlogs
+- SWE-chat -> https://huggingface.co/datasets/SALT-NLP/SWE-chat
+- STIX 2.1 -> https://docs.oasis-open.org/cti/stix/v2.1/stix-v2.1.html
+- MITRE ATLAS -> https://atlas.mitre.org/
+- OpenRouter -> https://openrouter.ai/
+- onBuzz Discord -> https://discord.gg/dqretnARE
+-  -> https://www.iaps.ai/jan-wehner
+-  -> https://sreesharvesh.com/
+- Website (opens in new tab) -> https://utkarshkanwat.com/
+- Website (opens in new tab) -> https://deepankerseth.com/
+- Website (opens in new tab) -> https://kshitijdhyani.com/
+- Website (opens in new tab) -> https://chaitanyagarware.github.io/
+- Website (opens in new tab) -> https://cvgandhi.github.io/
+- Website (opens in new tab) -> https://dubasipavankumar.com/
+- RSVP: AI Safety México x Agent Attribution Hackathon (opens in new tab) -> https://www.aismx.org/en/activities/
+- RSVP: NAISI x Apart Hackathon - Defend Against Rogue AI Agents (opens in new tab) -> https://naisi.uk/events/ZMx6C59EFd982AZbp9Zu
+-  -> https://github.com/apartresearch
+-  -> https://scholar.google.com/citations?hl=en&amp;user=f2-xhQkAAAAJ
+-  -> https://discord.gg/dYUWDm7Ben

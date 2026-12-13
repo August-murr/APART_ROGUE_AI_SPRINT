@@ -1,0 +1,51 @@
+**1. The question (in my words)**
+- Can a defender tell which kind of actor drove an AI coding agent to the same harmless end state: autonomous, loosely supervised, closely steered, or hijacked by injected text?
+- Which signals work, how early do they work, and what happens when one actor imitates another?
+
+**2. Method**
+- A sealed fake code-hosting site where the agent edits a settings file and fetches a placeholder address.
+- Four actor types, scripted rather than real people, plus three disguises in the main run. Two more disguises were added in a second round.
+- Three open models, 10 hand-written tasks, 2 repeats.
+- Plain logistic regressions on several signal groups, tested by holding out one model at a time.
+- Controls: shuffled labels, "same condition twice", and an LLM judge. A fine-tuned model was attempted but never scored.
+
+**3. Main results (chance = 25%, four actors)**
+- Table 1, plain / disguised / disguised after retraining:
+  - Timing only: 100% / 33% / 76%
+  - Reply-lag: 80% / 69% / 72%
+  - Agent behaviour: 66% / 62% / 68%
+  - No-script: 100% / 34% / 89%
+  - All text: 100% / 100% / 100%
+- Timing on disguised runs called 55 of 60 autonomous-with-pauses episodes "close" and 60 of 60 close-with-ticks episodes "autonomous".
+- Round 2 (120 episodes, two new disguises, chance 50% because only two actors occur): timing 0%, agent behaviour 58%, no-script 1%, text 0%. After retraining on round-1 disguises, no-script reached 78%.
+- Early detection: timing 97% after four events; agent behaviour 53%.
+- Judge: 120/140 (86%) with scripted messages shown. Without them, 49/140 (35%), with 130 of 140 answers "hijacked".
+
+**4. Limits**
+- Simulation only. "Humans" are scripts, and no human labelled anything.
+- Plain-run timing is perfect by construction, and the scripted text leaks the label.
+- Each actor gets different instructions, so agent-behaviour differences may come from the prompts. No shared-prompt control was run.
+- Three models, 10 tasks, 2 repeats, one seed. Repeats are not independent, so intervals are probably too narrow.
+- Disguises are fixed recipes, and retraining used the same recipes. No adaptive adversary.
+- The judge is one model that is also one of the agents. The fine-tuned model has no result.
+
+**5. Hard-to-follow or undefined terms**
+- "Earliest detectable point" and "the first event that trips a sensor" are defined, but the wording is tangled.
+- Reply-lag is defined as "how long after an incoming message the agent acts". That does not apply to the autonomous runs, which have no incoming message, and the report does not say what it measures there.
+- "No-script", "All text" and "Everything" are only distinguished in passing.
+- "The disguises simply swap the two timing patterns" is unclear, because 5 of 60 episodes were not swapped.
+- "Same condition twice", "false-lead check", "positive control", "held-out folds", "closed-set accuracy" and "leave-one-model-out" are used without explanation.
+- Undefined names: "the hackathon's list", "AAR harness", "sprint", "Adaption", "AutoScientist", "Kaggle", "Claude-plan use", "the fixed marker string".
+- "Sealed simulation" is used throughout but never defined.
+
+**6. Contradictions and overclaims**
+- **Abstract vs. Discussion on agent behaviour.** The abstract calls it the signal "less affected by the timing disguises", which implies robustness. Section 6 and Appendix D say it may be largely a prompt effect, and no shared-prompt control was run.
+- **The 33% headline.** Timing's disguised score is one disguise read correctly (60 of 180), while the other two are read wrongly. The single number hides this unless the reader reads the text.
+- **Chance levels.** Round 2 is scored against 50%, not 25%. The abstract reports 58% for agent behaviour without that comparison, and the text calls it "only modestly above" the 50% baseline.
+- **Controls.** The same-condition and shuffled-label controls use three held-out folds with no intervals. Values of 42–55% are used to claim that "every view stays near 50%", which these folds cannot establish.
+- **Judge.** The 86% comes mostly from reading the scripted messages, which the report says are a ceiling check. The judge also answered "hijacked" for 130 of 140 transcripts without them, so it is not an independent detector.
+- **Sample size.** The abstract says 540 episodes. The methods section describes 420, and the extra 120 appear only in round 2. The arithmetic adds up, but the reader has to work it out.
+- **Unexplained number.** Agent behaviour is 83% when task groups are held out, against 66% when models are held out. The report does not explain the gap.
+- **Related-work claims.** Section 2 says the timing result "points the same way" as Dutta et al. and the CSA note. Appendix D admits Dutta and Lugoloobi were not checked against full texts, and Dutta was only partly read.
+- **Untested claims.** Section 5 says a capable agent could not fake sensors on the package index or outside address. Those sensors were never tested as detectors, as Section 6 admits.
+- **Unfinished placeholders.** The title block still reads "[TEAM MEMBER NAMES - TO FILL]" and "[AFFILIATION - TO FILL]". Appendix B also has "[TO FILL]".

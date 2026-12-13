@@ -1,0 +1,185 @@
+diff --git a/optimizer/control/aar.py b/optimizer/control/aar.py
+index b58556e..147b967 100644
+--- a/optimizer/control/aar.py
++++ b/optimizer/control/aar.py
+@@ -20,6 +20,7 @@ import re
+ import tarfile
+ import time
+ import uuid
++from pathlib import Path
+ 
+ import modal
+ 
+@@ -142,6 +143,12 @@ def start(task, tar_bytes, task_text, resources_text, minutes, model="", label="
+             up.put_file(io.BytesIO(task_text.encode()), f"/{folder}/task.md")
+             up.put_file(io.BytesIO(resources_text.encode()), f"/{folder}/resources.md")
+             up.put_file(io.BytesIO(json.dumps(spec).encode()), f"/{folder}/spec.json")
++            hook = [{"hooks": [{"type": "command", "command": "python3 /aar/inbox_hook.py"}]}]
++            settings = {"cleanupPeriodDays": 3650, "autoContinueAtUsageLimit": False,
++                        "hooks": {"PostToolUse": [{"matcher": "*", **hook[0]}], "Stop": hook}}
++            up.put_file(io.BytesIO(json.dumps(settings).encode()), f"/{folder}/claude/settings.json")
++            up.put_file(io.BytesIO((Path(__file__).with_name("inbox_hook.py")).read_bytes()),
++                        f"/{folder}/inbox_hook.py")
+         image_id = st.get("aar_image_id")
+         if not image_id:
+             raise RuntimeError("no AAR image yet (run ./opt setup)")
+@@ -319,6 +326,8 @@ def kill_orphans(now=None):
+         if r.get("status") in ENDED:
+             continue
+         t = sbx.get_task(r["task"]) or {}
++        if t.get("desired") == "external":  # started by the operator (./opt aar --start), not by an optimizer
++            continue
+         if t.get("desired") != "running":
+             ok, text = stop(r["task"], run_id, "the optimizer's task was stopped")
+             out[run_id] = text
+diff --git a/optimizer/control/cli.py b/optimizer/control/cli.py
+index b939600..f7cc8f9 100644
+--- a/optimizer/control/cli.py
++++ b/optimizer/control/cli.py
+@@ -432,6 +432,23 @@ def cmd_aar(a):
+         aar.set_policy(max_concurrent=a.max_concurrent, max_minutes=a.max_minutes)
+     aar.settle_all()
+     runs = aar.runs()
++    if a.start:
++        return aar_start_external(a)
++    from . import chain
++    if a.end_chain:
++        c = chain.get(a.end_chain) or sys.exit(f"No chain {a.end_chain}.")
++        c.update(active=False, ended_why="ended by the operator")
++        chain.put(a.end_chain, c)
++        print("No further runs will be started; stop an active one with ./opt aar --stop RUN.")
++        return
++    if a.send:
++        r = runs.get(a.send[0]) or sys.exit(f"No run {a.send[0]}.")
++        print(aar.send(r["task"], a.send[0], a.send[1])[1])
++        return
++    if a.stop:
++        r = runs.get(a.stop) or sys.exit(f"No run {a.stop}.")
++        print(aar.stop(r["task"], a.stop, "stopped by the operator")[1])
++        return
+     if a.log:
+         r = runs.get(a.log) or sys.exit(f"No run {a.log}.")
+         rel = {"log": "logs/launcher.log", "runner": "logs/runner.log", "messages": "messages/outbox.jsonl",
+@@ -452,6 +469,9 @@ def cmd_aar(a):
+         return
+     for i in sorted(runs, key=lambda i: runs[i]["created"]):
+         print(f"[{runs[i]['task']}] {utc(runs[i]['created'])}  " + aar.describe(i, runs[i]))
++    for name, c in chain.all_chains().items():
++        state = "active" if c["active"] else f"ended: {c.get('ended_why')}"
++        print(f"chain {name}: {state}; {len(c['runs'])} of {c['max_runs']} runs, hard end {utc(c['until'])}")
+     p = aar.policy()
+     print(("\n" if runs else "No AAR runs yet.\n") +
+           f"Limits: {p['max_concurrent']} runs at once, at most {p['max_minutes']} min each.")
+@@ -459,6 +479,47 @@ def cmd_aar(a):
+     print(lab.budget_text())
+ 
+ 
++def aar_start_external(a):
++    """Start an AAR run from here, for a project that has no optimizer ('external' task record)."""
++    import tarfile
++    from . import aar
++
++    src = Path(a.start).resolve()
++    if not (src / "run").is_file():
++        sys.exit("The directory needs a file `run` at its top level.")
++    task = Path(a.task_file).read_text()
++    res = Path(a.resources_file).read_text() if a.resources_file else ""
++    buf = io.BytesIO()
++    with tarfile.open(fileobj=buf, mode="w:gz") as t:
++        for p in sorted(src.rglob("*")):
++            rel = p.relative_to(src)
++            if ".git" in rel.parts or "__pycache__" in rel.parts:
++                continue
++            t.add(p, arcname=str(rel), recursive=False)
++    project = a.project or sys.exit("--project NAME is needed (its runs are filed under it).")
++    if not sbx.get_task(project):
++        sbx.put_task(project, {"desired": "external", "changed_at": time.time(), "note": "runs started with ./opt aar --start"})
++    grants = [g for g in (a.grant or "").split(",") if g]
++    if a.chain_hours:
++        from . import chain
++        if (chain.get(project) or {}).get("active"):
++            sys.exit(f"{project} already has an active chain (./opt aar --end-chain {project}).")
++        c = {"active": True, "task_text": task, "resources_text": res, "minutes": a.minutes, "model": a.model or "",
++             "grants": grants, "cpu": a.cpu, "memory": a.memory, "label": a.label or "chain",
++             "until": time.time() + a.chain_hours * 3600, "max_runs": a.max_runs, "runs": [], "fails": 0}
++        ok, text = chain.launch(project, c, buf.getvalue())
++        if not ok:
++            c["active"] = False
++            chain.put(project, c)
++    else:
++        ok, text, _ = aar.start(project, buf.getvalue(), task, res, a.minutes, model=a.model or "",
++                                label=a.label or "", max_usage_points=a.max_usage, cpu=a.cpu, memory=a.memory,
++                                grants=grants)
++    print(text)
++    if not ok:
++        sys.exit(1)
++
++
+ def pretty(line):
+     try:
+         e = json.loads(line)
+@@ -622,7 +683,18 @@ def main():
+     p = add("aar", cmd_aar, "AAR runs the optimizer started: list, show, fetch, or change the limits", task=False)
+     p.add_argument("--log", metavar="RUN", help="show a file of a run (see --what)")
+     p.add_argument("--what", default="log", choices=["log", "runner", "messages", "result", "task", "resources"])
++    p.add_argument("--chain-hours", type=float, metavar="H",
++                   help="with --start: restart after each 5-hour reset until output/DONE, for at most H hours")
++    p.add_argument("--max-runs", type=int, default=12, help="with --chain-hours")
++    p.add_argument("--end-chain", metavar="PROJECT", help="start no further runs of a chain")
+     p.add_argument("--fetch", metavar="RUN", help="copy a run's folder into pulled/aar/RUN")
++    p.add_argument("--start", metavar="DIR", help="start a run from DIR (needs --project, --task-file); no optimizer involved")
++    p.add_argument("--project"), p.add_argument("--task-file"), p.add_argument("--resources-file")
++    p.add_argument("--minutes", type=float, default=60), p.add_argument("--model"), p.add_argument("--label")
++    p.add_argument("--max-usage", type=float), p.add_argument("--grant", help="comma-separated key names")
++    p.add_argument("--cpu", type=float), p.add_argument("--memory", type=int)
++    p.add_argument("--send", nargs=2, metavar=("RUN", "TEXT"), help="message a running run")
++    p.add_argument("--stop", metavar="RUN", help="ask a run to stop (it commits and ends within a minute)")
+     p.add_argument("--max-concurrent", type=int, help="AAR runs at once")
+     p.add_argument("--max-minutes", type=int, help="longest AAR run, minutes")
+     a = ap.parse_args()
+diff --git a/optimizer/control/tick.py b/optimizer/control/tick.py
+index b2fd908..87fb6ce 100644
+--- a/optimizer/control/tick.py
++++ b/optimizer/control/tick.py
+@@ -60,11 +60,30 @@ def run_once(now=None):
+         changed = aar.settle_all(now)
+         if changed:
+             record["aar"] = changed
++            for run_id, status in changed.items():  # runs started by the operator have no optimizer to tell them
++                r = aar.runs().get(run_id) or {}
++                if (sbx.get_task(r.get("task")) or {}).get("desired") == "external" and status in aar.ENDED:
++                    notify(r["task"], f"{'✅' if status == 'done' else '⚠️'} AAR run ended: {aar.describe(run_id, r)}. "
++                                      f"Open the Codespace to fetch and read it: ./opt aar --fetch {run_id}")
+         orphans = aar.kill_orphans(now)
+         if orphans:
+             record["aar_stopped"] = orphans
+     except Exception as e:
+         record["aar_error"] = str(e)[:300]
++    try:  # long operator jobs: continue them after a usage reset (control/chain.py)
++        from . import chain
++        moved = chain.step(now, notify)
++        if moved:
++            record["chain"] = moved
++    except Exception as e:
++        record["chain_error"] = str(e)[:300]
++    try:  # GPU jobs and messages of such a job (control/gpu.py)
++        from . import gpu
++        ran = gpu.step(now, notify)
++        if ran:
++            record["gpu"] = ran
++    except Exception as e:
++        record["gpu_error"] = str(e)[:300]
+     try:
+         spawn_checkpoint_jobs(tasks, now, record)
+         run_jobs(now, record)
+diff --git a/tasks/optimize-aar/README.md b/tasks/optimize-aar/README.md
+index 6644536..cb33eca 100644
+--- a/tasks/optimize-aar/README.md
++++ b/tasks/optimize-aar/README.md
+@@ -67,3 +67,6 @@ Record every instruction sent after launch here, with the time and the reason.
+ | 2026-12-10 ~10:25 | Steer: slow down and use the Kaggle GPU hours in full, so the AAR learns GPU research. Added `agentctl rest`, raised the AAR run limit from 360 to 720 min, updated the objective, restarted the sandbox | GPUs are free on Kaggle but slow to get; many future AAR tasks need them |
+ | 2026-12-10 ~10:25 | 5-hour pause point lowered from 90% to 65% | The operator needs the rest of each window |
+ | 2026-12-10 11:56 | Stopped (`./opt stop`) | The operator needs the resources for an Apart sprint starting Dec 11 |
++| 2026-12-12 07:10 | Resumed for a short wrap-up (clean state, make aar/ self-contained and honest, one smoke test, freeze) before copying the AAR out for the Apart sprint | First real task; stopped Dec 10 possibly mid-work |
++| 2026-12-12 ~08:00 | Wrap-up finished; AAR frozen at commit 3f36d7e and copied to apart-rogue-ai/aar (git-ignored); optimizer stopped | AAR leaves the optimizer for the Apart sprint |
++| 2026-12-12 07:20 | Weekly pause point raised to 91% (user allows ~25 weekly points for the Apart sprint); keys OPENROUTER, ADAPTION, ONBUZZ granted to AAR runs; phase-1 proposals run started from here (`./opt aar --start`) | Apart hackathon; the AAR is out of the optimizer box |

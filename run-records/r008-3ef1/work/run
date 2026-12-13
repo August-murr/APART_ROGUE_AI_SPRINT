@@ -1,0 +1,85 @@
+#!/usr/bin/env bash
+# AAR entry point (contract: `agentctl aar help`). One Claude Code session does the work, then up to N review->fix
+# cycles with fresh file-only reviewers. See README.md for design, outputs and known limitations.
+set -uo pipefail
+cd "$(dirname "$0")"
+W="$(pwd)"
+mkdir -p notes output logs
+[ -d .git ] || git init -q
+MODEL_ARGS=(); [ -n "${AAR_MODEL:-}" ] && MODEL_ARGS=(--model "$AAR_MODEL")
+COMMON=(-p --dangerously-skip-permissions --output-format stream-json --verbose
+        --disallowedTools AskUserQuestion EnterPlanMode ExitPlanMode)
+SYS="$(cat prompts/system.md)"
+now(){ date +%s; }
+left(){ echo $(( AAR_DEADLINE - $(now) )); }
+TASK="$(cat "$AAR_TASK_FILE")"
+RES=""; [ -s "$AAR_RESOURCES_FILE" ] && RES="$(cat "$AAR_RESOURCES_FILE")"
+P1="# Task
+$TASK
+
+# Resources and limits for this run
+${RES:-(none stated: assume a Claude subscription only, and be frugal)}
+
+# Deadline
+$AAR_DEADLINE_ISO (epoch $AAR_DEADLINE). Check \`date +%s\` regularly. Start with notes/plan.md as your rules require."
+CONT=""; if [ -s notes/plan.md ] || [ -s notes/pending_jobs.md ]; then CONT="
+
+NOTE: this directory contains work from a PREVIOUS run (notes/, output/, ledger/). Continue it, do not restart: read notes/plan.md, notes/log.md and notes/pending_jobs.md first, check pending Kaggle jobs (kaggle kernels status / output), and fold finished results in with the same provenance rules."; fi
+P1="$P1$CONT"
+SESSION=""
+run_claude(){ # prompt [extra args...]
+  local p="$1"; shift
+  claude "${COMMON[@]}" "${MODEL_ARGS[@]}" --append-system-prompt "$SYS" "$@" <<<"$p" >> logs/session.jsonl 2>> logs/stderr.txt
+}
+# Phase 1: first full session (plan, work, draft). Empty "nothing to do" nudges were found useless (r005:
+# 40 nudges in 5 minutes), so after it the time is spent in review -> fix cycles with a fresh reviewer.
+START=$(now); TOTAL=$(( AAR_DEADLINE - START ))
+echo "phase1 start $(date +%H:%M:%S) left=$(left)s" >> logs/loop.txt
+run_claude "$P1" --session-id "$(python3 -c 'import uuid;print(uuid.uuid4())')"
+SESSION="$(python3 - <<'PY'
+import json
+best=''
+for l in open('logs/session.jsonl'):
+    try: d=json.loads(l)
+    except Exception: continue
+    if d.get('session_id'): best=d['session_id']
+print(best)
+PY
+)"
+git add -A >/dev/null 2>&1; git commit -qm "AAR first session" >/dev/null 2>&1 || true
+# Phase 2: review -> response cycles until ~6 min remain. Each reviewer is fresh and sees only files.
+MAXC=$(( TOTAL / 360 )); [ $MAXC -lt 1 ] && MAXC=1; [ $MAXC -gt "${AAR_MAX_CYCLES:-5}" ] && MAXC="${AAR_MAX_CYCLES:-5}"  # about one cycle per 6 minutes of run time
+k=0; mkdir -p output/reviews
+while [ "$(left)" -gt 420 ] && [ $k -lt "$MAXC" ]; do
+  k=$((k+1)); echo "cycle $k start $(date +%H:%M:%S) left=$(left)s" >> logs/loop.txt
+  rm -rf /tmp/review && mkdir -p /tmp/review && cp -r output notes ledger tools /tmp/review/ 2>/dev/null
+  rm -f /tmp/review/REVIEW.md
+  cp "$AAR_TASK_FILE" /tmp/review/TASK.md; [ -s "$AAR_RESOURCES_FILE" ] && cp "$AAR_RESOURCES_FILE" /tmp/review/RESOURCES.md
+  (cd /tmp/review && wc -w output/*.md > WORDCOUNTS.txt 2>/dev/null; grep -c "http" output/*.md >> WORDCOUNTS.txt 2>/dev/null)
+  (cd /tmp/review && claude "${COMMON[@]}" --model "${AAR_REVIEWER_MODEL:-haiku}" --append-system-prompt "$(cat "$W/prompts/reviewer.md")" <<<"Review the research in this directory (output/, notes/). Write REVIEW.md here. $( [ $k -gt 1 ] && echo 'This is review round '$k'; earlier rounds are in output/reviews/ - check whether their problems were really fixed, and look for new ones.')" >> "$W/logs/review.jsonl" 2>&1)
+  [ -s /tmp/review/REVIEW.md ] || { [ -s /tmp/review/output/REVIEW.md ] && cp /tmp/review/output/REVIEW.md /tmp/review/REVIEW.md; }
+  if [ -s /tmp/review/REVIEW.md ]; then cp /tmp/review/REVIEW.md output/reviews/REVIEW_$k.md
+  else # reviewer answered in chat instead of writing the file: salvage its final text, never end the run for this
+    echo "review $k: no REVIEW.md, salvaging final text" >> logs/loop.txt
+    python3 - "$k" <<'PY' || continue
+import json,sys
+t=''
+for l in open('logs/review.jsonl'):
+    try: d=json.loads(l)
+    except Exception: continue
+    if d.get('type')=='result' and d.get('result'): t=d['result']
+if not t.strip(): sys.exit(1)
+open(f'output/reviews/REVIEW_{sys.argv[1]}.md','w').write('# (salvaged from reviewer chat reply)\n'+t)
+PY
+  fi
+  cp output/reviews/REVIEW_$k.md output/REVIEW.md
+  C=$(grep -o "COUNTS: blocking=[0-9]* important=[0-9]*" output/reviews/REVIEW_$k.md | tail -1); echo "review $k $C" >> logs/loop.txt
+  # stop early when a review reports nothing blocking or important (cost saving; the reviewer is told not to pad)
+  if [ "$C" = "COUNTS: blocking=0 important=0" ] && [ $k -ge 2 ]; then echo "converged at review $k" >> logs/loop.txt; break; fi
+  git add -A >/dev/null 2>&1; git commit -qm "independent review $k" >/dev/null 2>&1 || true
+  [ "$(left)" -gt 300 ] || break
+  if grep -qE "kaggle kernels push|kaggle_job" logs/session.jsonl 2>/dev/null && [ ! -s notes/pending_jobs.md ]; then PJ=" You used Kaggle but notes/pending_jobs.md is missing or empty: first create it (slug, purpose, status, how to fetch)."; else PJ=""; fi
+  run_claude "$PJ An independent reviewer wrote output/reviews/REVIEW_$k.md (do not edit it). Address its problems in priority order with real work (new experiment, new source check, narrowed claim), about $(( $(left)/60 - 5 )) min left: finish and commit before then. Append to a 'Response to review' section in the main deliverable what was fixed and what was not and why. Keep CLAIMS.md and numbers consistent with result files. FIRST re-read the original task text ($AAR_TASK_FILE) and verify every explicit requirement (length, deliverable name/format, citations with URLs) still holds; fix violations before anything else. Respect the task's length and format limits: fix by cutting or narrowing, not by appending (put extra material in appendices/notes, not the main deliverable). If the reviewer is wrong, say so with evidence rather than complying." ${SESSION:+--resume "$SESSION"}
+  git add -A >/dev/null 2>&1; git commit -qm "response to review $k" >/dev/null 2>&1 || true
+done
+exit 0

@@ -1,0 +1,76 @@
+{"ev": "start_balance", "bal": 989.696721, "t": 1797091114.7509956, "name": "naive"}
+{"ev": "dataset", "dataset_id": "3a5e34c7-ed53-4dfe-a9ce-8439f4f654d4", "t": 1797091115.5075426, "name": "naive"}
+{"ev": "ingested", "rows": 1120, "t": 1797091117.6985438, "name": "naive"}
+{"ev": "created", "run_id": "4ff4549d-037f-4c12-b39d-f7986519878a", "t": 1797091118.3219981, "name": "naive"}
+{"ev": "poll", "status": "running", "bal": 989.696636, "spent": 8.50000000127693e-05, "t": 1797091151.810504, "name": "naive"}
+{"ev": "poll", "status": "running", "bal": 989.696543, "spent": 0.00017800000000534055, "t": 1797091185.3204603, "name": "naive"}
+{"ev": "poll", "status": "running", "bal": 989.69027, "spent": 0.0064509999999700085, "t": 1797091217.5480793, "name": "naive"}
+{"ev": "poll", "status": "running", "bal": 989.683736, "spent": 0.012985000000071523, "t": 1797091251.0918264, "name": "naive"}
+{"ev": "poll", "status": "running", "bal": 989.677649, "spent": 0.019072000000051048, "t": 1797091284.3527126, "name": "naive"}
+{"ev": "poll", "status": "running", "bal": 989.670908, "spent": 0.025812999999970998, "t": 1797091318.6107316, "name": "naive"}
+{"ev": "poll", "status": "running", "bal": 989.670908, "spent": 0.025812999999970998, "t": 1797091352.1033309, "name": "naive"}
+{"ev": "poll", "status": "running", "bal": 989.664401, "spent": 0.032320000000026994, "t": 1797091384.7545028, "name": "naive"}
+{"ev": "poll", "status": "running", "bal": 989.652246, "spent": 0.044475000000034015, "t": 1797091417.1990833, "name": "naive"}
+{"ev": "poll", "status": "running", "bal": 989.646037, "spent": 0.05068400000004658, "t": 1797091450.015035, "name": "naive"}
+{"ev": "poll", "status": "running", "bal": 989.639852, "spent": 0.056869000000006054, "t": 1797091482.8236644, "name": "naive"}
+{"ev": "poll", "status": "running", "bal": 989.63368, "spent": 0.06304099999999835, "t": 1797091515.527158, "name": "naive"}
+{"ev": "poll", "status": "running", "bal": 989.627265, "spent": 0.06945600000005925, "t": 1797091548.0082386, "name": "naive"}
+{"ev": "poll", "status": "running", "bal": 989.620907, "spent": 0.07581400000003669, "t": 1797091581.2074888, "name": "naive"}
+{"ev": "poll", "status": "running", "bal": 989.617163, "spent": 0.07955800000002, "t": 1797091614.6646981, "name": "naive"}
+{"ev": "poll", "status": "running", "bal": 989.610987, "spent": 0.0857340000000022, "t": 1797091647.6538641, "name": "naive"}
+{"ev": "poll", "status": "running", "bal": 989.605007, "spent": 0.0917140000000245, "t": 1797091680.5662577, "name": "naive"}
+{"ev": "poll", "status": "running", "bal": 989.593195, "spent": 0.10352599999998802, "t": 1797091712.886824, "name": "naive"}
+{"ev": "poll", "status": "running", "bal": 989.586992, "spent": 0.10972900000001573, "t": 1797091744.9352753, "name": "naive"}
+{"ev": "poll", "status": "running", "bal": 989.580988, "spent": 0.11573299999997744, "t": 1797091777.4464164, "name": "naive"}
+{"ev": "poll", "status": "running", "bal": 989.575025, "spent": 0.12169600000004266, "t": 1797091809.8335059, "name": "naive"}
+{"ev": "poll", "status": "running", "bal": 989.568903, "spent": 0.1278180000000475, "t": 1797091843.0314965, "name": "naive"}
+{"ev": "poll", "status": "running", "bal": 989.562779, "spent": 0.1339420000000473, "t": 1797091876.102924, "name": "naive"}
+{"ev": "poll", "status": "running", "bal": 989.556806, "spent": 0.1399149999999736, "t": 1797091908.8764014, "name": "naive"}
+{"ev": "poll", "status": "running", "bal": 989.550624, "spent": 0.14609700000005432, "t": 1797091942.26173, "name": "naive"}
+{"ev": "poll", "status": "running", "bal": 989.538227, "spent": 0.1584940000000188, "t": 1797091975.7586854, "name": "naive"}
+{"ev": "poll", "status": "running", "bal": 989.532729, "spent": 0.16399200000000747, "t": 1797092009.1341598, "name": "naive"}
+{"ev": "poll", "status": "running", "bal": 989.526577, "spent": 0.17014400000005026, "t": 1797092041.9552805, "name": "naive"}
+{"ev": "poll", "status": "running", "bal": 989.520255, "spent": 0.1764660000000049, "t": 1797092074.3862677, "name": "naive"}
+{"ev": "poll", "status": "running", "bal": 989.507916, "spent": 0.1888050000000021, "t": 1797092107.194713, "name": "naive"}
+{"ev": "poll", "status": "succeeded", "bal": 989.504242, "spent": 0.19247900000004847, "t": 1797092140.2351637, "name": "naive"}
+{"ev": "final", "run": {"id": "4ff4549d-037f-4c12-b39d-f7986519878a", "dataset_id": "3a5e34c7-ed53-4dfe-a9ce-8439f4f654d4", "model": "Qwen/Qwen3.5-2B", "status": "succeeded", "created_at": "2026-12-12T15:58:38.276000Z", "completed_at": "2026-12-12T16:15:11.774000Z", "iterations_completed": 1.0, "max_iterations": 1.0, "target_win_rate": 0.7, "best_win_rate": 0.8088, "training_method": "instruction", "alignment_dpo_fraction": null, "best_hyperparams": {"training_type": "lora", "n_epochs": 1.0, "learning_rate": 5e-05, "batch_size": "max", "lora_r": 16.0, "lora_alpha": 32.0, "lora_dropout": 0.0, "lora_trainable_modules": "k_proj,up_proj,o_proj,q_proj,down_proj,v_proj,gate_proj", "lr_scheduler_type": "cosine", "min_lr_ratio": 0.1, "scheduler_num_cycles": 0.5, "warmup_ratio": 0.03, "max_grad_norm": 1.0, "weight_decay": 0.0, "train_on_inputs": false, "dpo_beta": null, "dpo_normalize_logratios_by_length": null, "rpo_alpha": null, "simpo_gamma": null}, "column_mapping": null, "warm_start": null, "download_available": true, "error": null}, "bal": 989.498325, "t": 1797092142.9827526, "name": "naive"}
+{"ev": "downloaded", "t": 1797092145.346548, "name": "naive"}
+{"ev": "start_balance", "bal": 989.453624, "t": 1797092264.1956718, "name": "retrain"}
+{"ev": "dataset", "dataset_id": "1b0dc0ea-14aa-46ba-bdd9-39c8c99fee49", "t": 1797092264.8553824, "name": "retrain"}
+{"ev": "ingested", "rows": 1960, "t": 1797092267.0015733, "name": "retrain"}
+{"ev": "created", "run_id": "98ce432d-f1f0-45bf-8875-aa40e960bc94", "t": 1797092267.3772118, "name": "retrain"}
+{"ev": "poll", "status": "running", "bal": 989.453624, "spent": 0.0, "t": 1797092300.5571456, "name": "retrain"}
+{"ev": "poll", "status": "running", "bal": 989.453624, "spent": 0.0, "t": 1797092333.0920699, "name": "retrain"}
+{"ev": "poll", "status": "running", "bal": 989.453624, "spent": 0.0, "t": 1797092365.798749, "name": "retrain"}
+{"ev": "poll", "status": "running", "bal": 989.453083, "spent": 0.0005409999999983484, "t": 1797092398.6067626, "name": "retrain"}
+{"ev": "poll", "status": "running", "bal": 989.430481, "spent": 0.023143000000004577, "t": 1797092431.6999006, "name": "retrain"}
+{"ev": "poll", "status": "running", "bal": 989.428932, "spent": 0.02469199999995908, "t": 1797092464.6821966, "name": "retrain"}
+{"ev": "poll", "status": "running", "bal": 989.427718, "spent": 0.02590599999996357, "t": 1797092497.5883167, "name": "retrain"}
+{"ev": "poll", "status": "running", "bal": 989.426363, "spent": 0.02726099999995313, "t": 1797092530.3212185, "name": "retrain"}
+{"ev": "poll", "status": "running", "bal": 989.424698, "spent": 0.02892599999995582, "t": 1797092563.589948, "name": "retrain"}
+{"ev": "poll", "status": "running", "bal": 989.423323, "spent": 0.03030100000000857, "t": 1797092596.3984268, "name": "retrain"}
+{"ev": "poll", "status": "running", "bal": 989.42171, "spent": 0.031914000000028864, "t": 1797092629.2295222, "name": "retrain"}
+{"ev": "poll", "status": "running", "bal": 989.420309, "spent": 0.03331500000001597, "t": 1797092662.2941036, "name": "retrain"}
+{"ev": "poll", "status": "running", "bal": 989.419128, "spent": 0.03449599999999009, "t": 1797092695.013914, "name": "retrain"}
+{"ev": "poll", "status": "running", "bal": 989.418105, "spent": 0.03551900000002206, "t": 1797092728.3956285, "name": "retrain"}
+{"ev": "poll", "status": "running", "bal": 989.416934, "spent": 0.03669000000002143, "t": 1797092761.0954466, "name": "retrain"}
+{"ev": "poll", "status": "running", "bal": 989.416285, "spent": 0.037338999999974476, "t": 1797092794.5361865, "name": "retrain"}
+{"ev": "poll", "status": "running", "bal": 989.414986, "spent": 0.038637999999991735, "t": 1797092827.2526329, "name": "retrain"}
+{"ev": "poll", "status": "running", "bal": 989.414039, "spent": 0.03958499999998821, "t": 1797092860.7483048, "name": "retrain"}
+{"ev": "poll", "status": "running", "bal": 989.413023, "spent": 0.04060100000003786, "t": 1797092893.5669472, "name": "retrain"}
+{"ev": "poll", "status": "running", "bal": 989.412098, "spent": 0.04152599999997619, "t": 1797092926.3116374, "name": "retrain"}
+{"ev": "poll", "status": "running", "bal": 989.411425, "spent": 0.042198999999982334, "t": 1797092959.0951202, "name": "retrain"}
+{"ev": "poll", "status": "running", "bal": 989.410607, "spent": 0.043016999999963446, "t": 1797092991.810328, "name": "retrain"}
+{"ev": "poll", "status": "running", "bal": 989.409756, "spent": 0.04386799999997493, "t": 1797093024.5053487, "name": "retrain"}
+{"ev": "poll", "status": "running", "bal": 989.408839, "spent": 0.04478500000004715, "t": 1797093057.9263864, "name": "retrain"}
+{"ev": "poll", "status": "running", "bal": 989.407772, "spent": 0.04585199999996803, "t": 1797093090.904291, "name": "retrain"}
+{"ev": "poll", "status": "running", "bal": 989.406568, "spent": 0.047055999999997766, "t": 1797093123.584984, "name": "retrain"}
+{"ev": "poll", "status": "running", "bal": 989.405983, "spent": 0.04764099999999871, "t": 1797093156.6150873, "name": "retrain"}
+{"ev": "poll", "status": "running", "bal": 989.405983, "spent": 0.04764099999999871, "t": 1797093188.6382067, "name": "retrain"}
+{"ev": "poll", "status": "running", "bal": 989.405983, "spent": 0.04764099999999871, "t": 1797093221.5977323, "name": "retrain"}
+{"ev": "poll", "status": "running", "bal": 989.405983, "spent": 0.04764099999999871, "t": 1797093254.2005875, "name": "retrain"}
+{"ev": "poll", "status": "running", "bal": 989.405983, "spent": 0.04764099999999871, "t": 1797093287.0214643, "name": "retrain"}
+{"ev": "poll", "status": "running", "bal": 989.405983, "spent": 0.04764099999999871, "t": 1797093319.653236, "name": "retrain"}
+{"ev": "poll", "status": "succeeded", "bal": 989.405983, "spent": 0.04764099999999871, "t": 1797093352.4592147, "name": "retrain"}
+{"ev": "final", "run": {"id": "98ce432d-f1f0-45bf-8875-aa40e960bc94", "dataset_id": "1b0dc0ea-14aa-46ba-bdd9-39c8c99fee49", "model": "Qwen/Qwen3.5-2B", "status": "succeeded", "created_at": "2026-12-12T16:17:47.333000Z", "completed_at": "2026-12-12T16:35:25.861000Z", "iterations_completed": 1.0, "max_iterations": 1.0, "target_win_rate": 0.7, "best_win_rate": 0.7437, "training_method": "instruction", "alignment_dpo_fraction": null, "best_hyperparams": {"training_type": "lora", "n_epochs": 1.0, "learning_rate": 5e-05, "batch_size": "max", "lora_r": 16.0, "lora_alpha": 32.0, "lora_dropout": 0.0, "lora_trainable_modules": "k_proj,up_proj,o_proj,q_proj,down_proj,v_proj,gate_proj", "lr_scheduler_type": "cosine", "min_lr_ratio": 0.1, "scheduler_num_cycles": 0.5, "warmup_ratio": 0.03, "max_grad_norm": 1.0, "weight_decay": 0.0, "train_on_inputs": false, "dpo_beta": null, "dpo_normalize_logratios_by_length": null, "rpo_alpha": null, "simpo_gamma": null}, "column_mapping": null, "warm_start": null, "download_available": true, "error": null}, "bal": 989.405983, "t": 1797093355.666101, "name": "retrain"}
+{"ev": "downloaded", "t": 1797093357.2132728, "name": "retrain"}

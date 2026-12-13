@@ -1,0 +1,3 @@
+{"at": 1797070017.298301, "source": "probe", "windows": {"five_hour": {"utilization": 0.85, "resetsAt": 1797075600.0}, "seven_day": {"utilization": 0.72, "resetsAt": 1797339600.0}}}
+{"at": 1797070379.3886907, "source": "probe", "windows": {"five_hour": {"utilization": 0.89, "resetsAt": 1797075600.0}, "seven_day": {"utilization": 0.72, "resetsAt": 1797339600.0}}}
+{"at": 1797070741.2680895, "source": "probe", "windows": {"five_hour": {"utilization": 0.93, "resetsAt": 1797075600.0}, "seven_day": {"utilization": 0.72, "resetsAt": 1797339600.0}}}
