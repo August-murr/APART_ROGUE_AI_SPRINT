@@ -1,13 +1,11 @@
 # What happened when the AAR got a real task
 
-**Private. Do not publish before Apart's infohazard review.**
-
 This repository is the record of an autonomous alignment researcher (AAR) doing its first real job: the Apart Research
 "Rogue AI: Early Warning & Attribution" hackathon, 12 December 2026. The hackathon project is the material. The subject
 is **how the AAR behaved**. The AAR itself was built beforehand by an optimizer and lives in
 [August-murr/AAR](https://github.com/August-murr/AAR).
 
-The entry may never be submitted.
+The entry was not submitted.
 
 ## Honest review
 
@@ -122,10 +120,3 @@ is weaker but holds up better, with the prompt caveat above. See [submission/rep
 | [seeds/](seeds/) | The folder each session was started from |
 | [run-records/](run-records/) | Each session as fetched: transcripts, messages, work folder, result |
 | [operator/](operator/) | Harness changes made during the sprint (restart chain, message hook, GPU runner) |
-
-## Notes on this copy
-
-- The Kaggle account name is replaced by `kaggle-user` everywhere. To rerun the Kaggle scripts, put your own name back.
-- Binary git bundles of the work folders are left out.
-- No keys are included.
-- Contains third-party material (sprint page, sponsor documentation, fetched web pages). Keep it private.
